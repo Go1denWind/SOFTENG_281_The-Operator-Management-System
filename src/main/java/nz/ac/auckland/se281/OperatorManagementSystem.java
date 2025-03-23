@@ -15,8 +15,15 @@ public class OperatorManagementSystem {
 
     Location LocationFound = Location.fromString(location);
     String locationAsString = LocationFound.getFullName();
+    String[] words = operatorName.split(" ");
+    String initial = "";
+     for (String word : words) {
+            initial += word.charAt(0);
+        }
 
-    MessageCli.OPERATOR_CREATED.printMessage(operatorName,"SOMETHING_ELSE",locationAsString);
+    
+
+    MessageCli.OPERATOR_CREATED.printMessage(operatorName,initial,locationAsString);
   }
 
   public void viewActivities(String operatorId) {
