@@ -15,16 +15,23 @@ public class OperatorManagementSystem {
 
     Location LocationFound = Location.fromString(location);
     String locationAsString = LocationFound.getFullName();
+    String abbreLocation = LocationFound.getLocationAbbreviation();
     String[] words = operatorName.split(" ");
     String initial = "";
      for (String word : words) {
             initial += word.charAt(0);
         }
 
-    
+        
+    String threeDigitNumber = "001";
 
-    MessageCli.OPERATOR_CREATED.printMessage(operatorName,initial,locationAsString);
+        
+    String operator_ID = initial + "-" + abbreLocation + "-" + threeDigitNumber;
+
+        
+      MessageCli.OPERATOR_CREATED.printMessage(operatorName, operator_ID, locationAsString);
   }
+        
 
   public void viewActivities(String operatorId) {
     // TODO implement
