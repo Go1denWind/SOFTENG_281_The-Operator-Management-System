@@ -1,37 +1,68 @@
-package nz.ac.auckland.se281;
+  package nz.ac.auckland.se281;
 
-import nz.ac.auckland.se281.Types.Location;
+  import java.util.ArrayList;
 
-public class OperatorManagementSystem {
+  import java.util.List;
 
-  // Do not change the parameters of the constructor
-  public OperatorManagementSystem() {}
+  import nz.ac.auckland.se281.Types.Location;
+  
 
-  public void searchOperators(String keyword) {
-    MessageCli.OPERATORS_FOUND.printMessage("are","no","s","."); 
-  }
+  public class OperatorManagementSystem {
 
-  public void createOperator(String operatorName, String location) {
+    // Do not change the parameters of the constructor
+    public OperatorManagementSystem() {}
 
-    Location LocationFound = Location.fromString(location);
-    String locationAsString = LocationFound.getFullName();
-    String abbreLocation = LocationFound.getLocationAbbreviation();
-    String[] words = operatorName.split(" ");
-    String initial = "";
-     for (String word : words) {
-            initial += word.charAt(0);
+    private List<String> storeOperatorNames = new ArrayList<>();
+    private List<String> storeLocations = new ArrayList<>();
+  
+    public void searchOperators(String keyword) {
+      MessageCli.OPERATORS_FOUND.printMessage("are","no","s","."); 
+    }
+      
+
+    public void createOperator(String operatorName, String location) {
+
+
+        Location LocationFound = Location.fromString(location);
+
+        if (LocationFound == null) {
+            MessageCli.OPERATOR_NOT_CREATED_INVALID_LOCATION.printMessage(location);
+            return;
         }
 
-        
-    String threeDigitNumber = "001";
+        storeLocations.add(location);
 
-        
-    String operator_ID = initial + "-" + abbreLocation + "-" + threeDigitNumber;
+        if (storeOperatorNames.contains(operatorName)) {
+            MessageCli.OPERATOR_NOT_CREATED_ALREADY_EXISTS_SAME_LOCATION.printMessage(
+                operatorName, LocationFound.getFullName()
+            );
+            return;
+        }
+        storeOperatorNames.add(operatorName);
 
-        
-      MessageCli.OPERATOR_CREATED.printMessage(operatorName, operator_ID, locationAsString);
-  }
-        
+      String locationAsString = LocationFound.getFullName();
+      String abbreLocation = LocationFound.getLocationAbbreviation();
+      String[] words = operatorName.split(" ");
+      String initial = "";
+      for (String word : words) {
+              initial += word.charAt(0);
+          }
+
+          
+      String threeDigitNumber = "001";
+
+          
+      String operator_ID = initial + "-" + abbreLocation + "-" + threeDigitNumber;
+
+          
+        MessageCli.OPERATOR_CREATED.printMessage(operatorName, operator_ID, locationAsString);
+        MessageCli.OPERATORS_FOUND.printMessage("is","1","",":");
+        MessageCli.OPERATOR_ENTRY.printMessage(operatorName, operator_ID, LocationFound.getFullName());
+    }
+
+
+          
+
 
   public void viewActivities(String operatorId) {
     // TODO implement
