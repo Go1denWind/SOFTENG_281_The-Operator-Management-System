@@ -1,64 +1,82 @@
-  package nz.ac.auckland.se281;
+package nz.ac.auckland.se281;
 
   import java.util.ArrayList;
 
   import java.util.List;
 
   import nz.ac.auckland.se281.Types.Location;
-  
 
-  public class OperatorManagementSystem {
 
-    // Do not change the parameters of the constructor
-    public OperatorManagementSystem() {}
-
-    private List<String> storeOperatorNames = new ArrayList<>();
-    private List<String> storeLocations = new ArrayList<>();
-  
-    public void searchOperators(String keyword) {
-      MessageCli.OPERATORS_FOUND.printMessage("are","no","s","."); 
-    }
+public class OperatorManagementSystem {
+  private class Operator {
+      String name;
+      String id;
+      String location;
       
+      public Operator(String name, String id, String location) {
+          this.name = name;
+          this.id = id;
+          this.location = location;
+      }
+  }
 
-    public void createOperator(String operatorName, String location) {
+  private List<Operator> operators = new ArrayList<>();
 
+  public OperatorManagementSystem() {}
 
-        Location LocationFound = Location.fromString(location);
+  public void searchOperators(String keyword) {
+      if (operators.isEmpty()) {
+       MessageCli.OPERATORS_FOUND.printMessage("are", "no", "s", ".");
+          return;
+      }
 
-        if (LocationFound == null) {
-            MessageCli.OPERATOR_NOT_CREATED_INVALID_LOCATION.printMessage(location);
-            return;
-        }
+      // Determine pluralization
+      String pluralVerb = operators.size() == 1 ? "is" : "are";
+      String pluralSuffix = operators.size() == 1 ? "" : "s";
+      
+      // Print header
+      MessageCli.OPERATORS_FOUND.printMessage("is", "1", "",  ":");
+      
+      // Print each operator
+      for (Operator op : operators) {
+          MessageCli.OPERATOR_ENTRY.printMessage(op.name, op.id, op.location);
+      }
+  }
 
-        storeLocations.add(location);
+  public void createOperator(String operatorName, String locationStr) {
+      Location location = Location.fromString(locationStr);
+      //if (location == null) {
+      //    MessageCli.OPERATOR_NOT_CREATED_INVALID_LOCATION.printMessage(locationStr);
+       //   return;
+      //}
 
-        if (storeOperatorNames.contains(operatorName)) {
-            MessageCli.OPERATOR_NOT_CREATED_ALREADY_EXISTS_SAME_LOCATION.printMessage(
-                operatorName, LocationFound.getFullName()
-            );
-            return;
-        }
-        storeOperatorNames.add(operatorName);
+      String locationAsString = location.getFullName();
 
-      String locationAsString = LocationFound.getFullName();
-      String abbreLocation = LocationFound.getLocationAbbreviation();
+      // Check for duplicates
+      for (Operator op : operators) {
+          if (op.name.equals(operatorName) && op.location.equals(locationAsString)) {
+             // MessageCli.OPERATOR_NOT_CREATED_ALREADY_EXISTS_SAME_LOCATION.printMessage(
+              //    operatorName, locationAsString
+            //  );
+              return;
+          }
+      }
+
+     
       String[] words = operatorName.split(" ");
       String initial = "";
       for (String word : words) {
-              initial += word.charAt(0);
-          }
+          initial += word.charAt(0);
+      }
+      String operatorId = initial + "-" + location.getLocationAbbreviation() + "-001";
 
-          
-      String threeDigitNumber = "001";
+      // Store operator
+      operators.add(new Operator(operatorName, operatorId, locationAsString));
 
-          
-      String operator_ID = initial + "-" + abbreLocation + "-" + threeDigitNumber;
+      // Print creation message
+      MessageCli.OPERATOR_CREATED.printMessage(operatorName, operatorId, locationAsString);
+  }
 
-          
-        MessageCli.OPERATOR_CREATED.printMessage(operatorName, operator_ID, locationAsString);
-        MessageCli.OPERATORS_FOUND.printMessage("is","1","",":");
-        MessageCli.OPERATOR_ENTRY.printMessage(operatorName, operator_ID, LocationFound.getFullName());
-    }
 
 
           
