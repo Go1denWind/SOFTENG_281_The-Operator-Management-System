@@ -21,6 +21,8 @@ public class OperatorManagementSystem {
   }
 
   private List<Operator> operators = new ArrayList<>();
+  private int[] locationCounts = new int[Location.values().length];
+
 
   public OperatorManagementSystem() {}
 
@@ -49,6 +51,7 @@ public class OperatorManagementSystem {
       }
 
       String locationAsString = location.getFullName();
+      String locationAbbr = location.getLocationAbbreviation(); // Added this line
 
       // Check for duplicates
       for (Operator op : operators) {
@@ -66,7 +69,13 @@ public class OperatorManagementSystem {
       for (String word : words) {
           initial += word.charAt(0);
       }
-      String operatorId = initial + "-" + location.getLocationAbbreviation() + "-001";
+        // Get next sequence number for this location
+        int count = locationCounts[location.ordinal()] + 1;
+        locationCounts[location.ordinal()] = count;
+        
+        // Format with leading zeros (001, 002, etc.)
+        String sequence = String.format("%03d", count);
+        String operatorId = initial.toUpperCase() + "-" + locationAbbr + "-" + sequence;
 
       // Store operator
       operators.add(new Operator(operatorName, operatorId, locationAsString));
