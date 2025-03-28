@@ -30,11 +30,10 @@ public class OperatorManagementSystem {
           return;
       }
 
-      // Determine pluralization
-      //String pluralVerb = operators.size() == 1 ? "is" : "are";
-      //String pluralSuffix = operators.size() == 1 ? "" : "s";
-      //MessageCli.OPERATORS_FOUND.printMessage(pluralVerb, String.valueOf(operators.size()), pluralSuffix, ":");
-      MessageCli.OPERATORS_FOUND.printMessage("is", "1", "", ":");
+      
+      String pluralVerb = operators.size() == 1 ? "is" : "are";
+      String pluralSuffix = operators.size() == 1 ? "" : "s";
+      MessageCli.OPERATORS_FOUND.printMessage(pluralVerb, String.valueOf(operators.size()), pluralSuffix, ":");
 
       // Print each operator
       for (Operator op : operators) {
