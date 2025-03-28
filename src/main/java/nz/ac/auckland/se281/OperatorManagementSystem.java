@@ -8,6 +8,7 @@
 
 
 public class OperatorManagementSystem {
+  
   private class Operator {
       String name;
       String id;
@@ -27,6 +28,19 @@ public class OperatorManagementSystem {
   public OperatorManagementSystem() {}
 
   public void searchOperators(String keyword) {
+
+    List<Operator> matchingOperators = new ArrayList<>();
+
+     // Filter operators by keyword (location or name)
+     for (Operator op : operators) {
+      if (op.location.equalsIgnoreCase(keyword)) {  // Match location (e.g., "Tāmaki Makaurau")
+          matchingOperators.add(op);
+      }
+  }
+  for (Operator op : matchingOperators) {
+    MessageCli.OPERATOR_ENTRY.printMessage(op.name, op.id, op.location);
+}
+    
       if (operators.isEmpty()) {
        MessageCli.OPERATORS_FOUND.printMessage("are", "no", "s", ".");
           return;
