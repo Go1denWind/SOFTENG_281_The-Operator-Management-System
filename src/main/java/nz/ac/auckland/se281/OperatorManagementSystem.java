@@ -1,4 +1,4 @@
-package nz.ac.auckland.se281;
+  package nz.ac.auckland.se281;
 
   import java.util.ArrayList;
 
@@ -31,12 +31,11 @@ public class OperatorManagementSystem {
       }
 
       // Determine pluralization
-      String pluralVerb = operators.size() == 1 ? "is" : "are";
-      String pluralSuffix = operators.size() == 1 ? "" : "s";
-      
-      // Print header
-      MessageCli.OPERATORS_FOUND.printMessage("is", "1", "",  ":");
-      
+      //String pluralVerb = operators.size() == 1 ? "is" : "are";
+      //String pluralSuffix = operators.size() == 1 ? "" : "s";
+      //MessageCli.OPERATORS_FOUND.printMessage(pluralVerb, String.valueOf(operators.size()), pluralSuffix, ":");
+      MessageCli.OPERATORS_FOUND.printMessage("is", "1", "", ":");
+
       // Print each operator
       for (Operator op : operators) {
           MessageCli.OPERATOR_ENTRY.printMessage(op.name, op.id, op.location);
@@ -45,19 +44,19 @@ public class OperatorManagementSystem {
 
   public void createOperator(String operatorName, String locationStr) {
       Location location = Location.fromString(locationStr);
-      //if (location == null) {
-      //    MessageCli.OPERATOR_NOT_CREATED_INVALID_LOCATION.printMessage(locationStr);
-       //   return;
-      //}
+      if (location == null) {
+          MessageCli.OPERATOR_NOT_CREATED_INVALID_LOCATION.printMessage(locationStr);
+          return;
+      }
 
       String locationAsString = location.getFullName();
 
       // Check for duplicates
       for (Operator op : operators) {
           if (op.name.equals(operatorName) && op.location.equals(locationAsString)) {
-             // MessageCli.OPERATOR_NOT_CREATED_ALREADY_EXISTS_SAME_LOCATION.printMessage(
-              //    operatorName, locationAsString
-            //  );
+             MessageCli.OPERATOR_NOT_CREATED_ALREADY_EXISTS_SAME_LOCATION.printMessage(
+                  operatorName, locationAsString
+              );
               return;
           }
       }
