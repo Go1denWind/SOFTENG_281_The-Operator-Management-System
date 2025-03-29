@@ -1,29 +1,28 @@
-  package nz.ac.auckland.se281;
+package nz.ac.auckland.se281;
 
-  import java.util.ArrayList;
-
-  import java.util.List;
-
-  import nz.ac.auckland.se281.Types.Location;
-
+import java.util.ArrayList;
+import java.util.List;
+import nz.ac.auckland.se281.Types.Location;
 
 public class OperatorManagementSystem {
-  
+
+  // Inner class representing an Operator
   private class Operator {
-      String name;
-      String id;
-      String location;
-      
-      public Operator(String name, String id, String location) {
-          this.name = name;
-          this.id = id;
-          this.location = location;
-      }
+    String name;
+    String id;
+    String location;
+
+    public Operator(String name, String id, String location) {
+      this.name = name;
+      this.id = id;
+      this.location = location;
+    }
   }
 
+  // List to store all operators
   private List<Operator> operators = new ArrayList<>();
+  // Array to track the number of operators per location
   private int[] locationCounts = new int[Location.values().length];
-
 
   public OperatorManagementSystem() {}
 
@@ -31,83 +30,70 @@ public class OperatorManagementSystem {
 
     List<Operator> matchingOperators = new ArrayList<>();
 
-
-     // Filter operators by keyword (location or name)
-     
-      if (keyword.equals("*")) {
-        matchingOperators = new ArrayList<>(operators); // Copy all operators
+    if (keyword.equals("*")) {
+      matchingOperators = new ArrayList<>(operators);
     } else {
-       for (Operator op : operators) {
-        
-            if (op.location.toLowerCase().contains(keyword.toLowerCase()) || 
-                op.name.toLowerCase().contains(keyword.toLowerCase())) {
-                matchingOperators.add(op);
-            }
+      for (Operator op : operators) {
+        // Find the location involes the keyword then store it in the matchingOperaotrs array
+        if (op.location.toLowerCase().contains(keyword.toLowerCase())
+            || op.name.toLowerCase().contains(keyword.toLowerCase())) {
+          matchingOperators.add(op);
         }
-    }
-  
-
-       if (matchingOperators.isEmpty()) {
-        MessageCli.OPERATORS_FOUND.printMessage("are", "no", "s", ".");
-           return;
-       }
- 
-      
-      String pluralVerb = matchingOperators.size() == 1 ? "is" : "are";
-      String pluralSuffix = matchingOperators.size() == 1 ? "" : "s";
-      MessageCli.OPERATORS_FOUND.printMessage(pluralVerb, String.valueOf(matchingOperators.size()), pluralSuffix, ":");
-
-      // Print each operator
-      for (Operator op : matchingOperators) {
-          MessageCli.OPERATOR_ENTRY.printMessage(op.name, op.id, op.location);
       }
+    }
+
+    if (matchingOperators.isEmpty()) {
+      MessageCli.OPERATORS_FOUND.printMessage("are", "no", "s", ".");
+      return;
+    }
+
+    // Change the output print format by plurality
+    String pluralVerb = matchingOperators.size() == 1 ? "is" : "are";
+    String pluralSuffix = matchingOperators.size() == 1 ? "" : "s";
+    MessageCli.OPERATORS_FOUND.printMessage(
+        pluralVerb, String.valueOf(matchingOperators.size()), pluralSuffix, ":");
+
+    // Print each operator
+    for (Operator op : matchingOperators) {
+      MessageCli.OPERATOR_ENTRY.printMessage(op.name, op.id, op.location);
+    }
   }
 
   public void createOperator(String operatorName, String locationStr) {
-      Location location = Location.fromString(locationStr);
-      if (location == null) {
-          MessageCli.OPERATOR_NOT_CREATED_INVALID_LOCATION.printMessage(locationStr);
-          return;
+    Location location = Location.fromString(locationStr);
+    if (location == null) {
+      MessageCli.OPERATOR_NOT_CREATED_INVALID_LOCATION.printMessage(locationStr);
+      return;
+    }
+
+    String locationAsString = location.getFullName();
+    String locationAbbr = location.getLocationAbbreviation();
+    // Check for duplicates
+    for (Operator op : operators) {
+      if (op.name.equals(operatorName) && op.location.equals(locationAsString)) {
+        MessageCli.OPERATOR_NOT_CREATED_ALREADY_EXISTS_SAME_LOCATION.printMessage(
+            operatorName, locationAsString);
+        return;
       }
+    }
 
-      String locationAsString = location.getFullName();
-      String locationAbbr = location.getLocationAbbreviation(); // Added this line
+    String[] words = operatorName.split(" ");
+    String initial = "";
+    for (String word : words) {
+      initial += word.charAt(0);
+    }
 
-      // Check for duplicates
-      for (Operator op : operators) {
-          if (op.name.equals(operatorName) && op.location.equals(locationAsString)) {
-             MessageCli.OPERATOR_NOT_CREATED_ALREADY_EXISTS_SAME_LOCATION.printMessage(
-                  operatorName, locationAsString
-              );
-              return;
-          }
-      }
+    int count = locationCounts[location.ordinal()] + 1;
+    locationCounts[location.ordinal()] = count;
 
-     
-      String[] words = operatorName.split(" ");
-      String initial = "";
-      for (String word : words) {
-          initial += word.charAt(0);
-      }
-        // Get next sequence number for this location
-        int count = locationCounts[location.ordinal()] + 1;
-        locationCounts[location.ordinal()] = count;
-        
-        // Format with leading zeros (001, 002, etc.)
-        String sequence = String.format("%03d", count);
-        String operatorId = initial.toUpperCase() + "-" + locationAbbr + "-" + sequence;
+    String sequence = String.format("%03d", count);
+    String operatorId = initial.toUpperCase() + "-" + locationAbbr + "-" + sequence;
 
-      // Store operator
-      operators.add(new Operator(operatorName, operatorId, locationAsString));
+    operators.add(new Operator(operatorName, operatorId, locationAsString));
 
-      // Print creation message
-      MessageCli.OPERATOR_CREATED.printMessage(operatorName, operatorId, locationAsString);
+    // Print creation message
+    MessageCli.OPERATOR_CREATED.printMessage(operatorName, operatorId, locationAsString);
   }
-
-
-
-          
-
 
   public void viewActivities(String operatorId) {
     // TODO implement
@@ -153,5 +139,3 @@ public class OperatorManagementSystem {
     // TODO implement
   }
 }
-
-
