@@ -33,26 +33,24 @@ public class OperatorManagementSystem {
 
      // Filter operators by keyword (location or name)
      for (Operator op : operators) {
-      if (op.location.equalsIgnoreCase(keyword)) {  // Match location (e.g., "Tāmaki Makaurau")
+      if (op.location.toLowerCase().contains(keyword.toLowerCase())) {
           matchingOperators.add(op);
       }
   }
-  for (Operator op : matchingOperators) {
-    MessageCli.OPERATOR_ENTRY.printMessage(op.name, op.id, op.location);
-}
-    
-      if (operators.isEmpty()) {
-       MessageCli.OPERATORS_FOUND.printMessage("are", "no", "s", ".");
-          return;
-      }
+  
 
+       if (matchingOperators.isEmpty()) {
+        MessageCli.OPERATORS_FOUND.printMessage("are", "no", "s", ".");
+           return;
+       }
+ 
       
-      String pluralVerb = operators.size() == 1 ? "is" : "are";
-      String pluralSuffix = operators.size() == 1 ? "" : "s";
-      MessageCli.OPERATORS_FOUND.printMessage(pluralVerb, String.valueOf(operators.size()), pluralSuffix, ":");
+      String pluralVerb = matchingOperators.size() == 1 ? "is" : "are";
+      String pluralSuffix = matchingOperators.size() == 1 ? "" : "s";
+      MessageCli.OPERATORS_FOUND.printMessage(pluralVerb, String.valueOf(matchingOperators.size()), pluralSuffix, ":");
 
       // Print each operator
-      for (Operator op : operators) {
+      for (Operator op : matchingOperators) {
           MessageCli.OPERATOR_ENTRY.printMessage(op.name, op.id, op.location);
       }
   }
