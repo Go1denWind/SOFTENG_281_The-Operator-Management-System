@@ -31,12 +31,20 @@ public class OperatorManagementSystem {
 
     List<Operator> matchingOperators = new ArrayList<>();
 
+
      // Filter operators by keyword (location or name)
-     for (Operator op : operators) {
-      if (op.location.toLowerCase().contains(keyword.toLowerCase())) {
-          matchingOperators.add(op);
-      }
-  }
+     
+      if (keyword.equals("*")) {
+        matchingOperators = new ArrayList<>(operators); // Copy all operators
+    } else {
+       for (Operator op : operators) {
+        
+            if (op.location.toLowerCase().contains(keyword.toLowerCase()) || 
+                op.name.toLowerCase().contains(keyword.toLowerCase())) {
+                matchingOperators.add(op);
+            }
+        }
+    }
   
 
        if (matchingOperators.isEmpty()) {
@@ -145,3 +153,5 @@ public class OperatorManagementSystem {
     // TODO implement
   }
 }
+
+
