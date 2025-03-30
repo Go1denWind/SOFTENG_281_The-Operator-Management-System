@@ -8,9 +8,9 @@ public class OperatorManagementSystem {
 
   // Inner class representing an Operator
   private class Operator {
-    String name;
-    String id;
-    String location;
+    private String name;
+    private String id;
+    private String location;
 
     public Operator(String name, String id, String location) {
       this.name = name;
