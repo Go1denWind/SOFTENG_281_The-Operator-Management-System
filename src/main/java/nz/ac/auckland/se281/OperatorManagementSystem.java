@@ -32,15 +32,18 @@ public class OperatorManagementSystem {
 
     if (keyword.equals("*")) {
       matchingOperators = new ArrayList<>(operators);
-    } else {
+    } else {   
+      
+      String normalizedKeyword = keyword.trim().toLowerCase();
       for (Operator op : operators) {
-        // Find the location involes the keyword then store it in the matchingOperaotrs array
-        if (op.location.toLowerCase().contains(keyword.toLowerCase())
-            || op.name.toLowerCase().contains(keyword.toLowerCase())) {
-          matchingOperators.add(op);
-        }
-      }
+        if (op.location.toLowerCase().contains(normalizedKeyword) || 
+        op.name.toLowerCase().contains(normalizedKeyword) ||
+        op.id.toLowerCase().contains(normalizedKeyword)) {  // Add this line
+        matchingOperators.add(op);
     }
+    }
+}
+    
 
     if (matchingOperators.isEmpty()) {
       MessageCli.OPERATORS_FOUND.printMessage("are", "no", "s", ".");
@@ -60,6 +63,12 @@ public class OperatorManagementSystem {
   }
 
   public void createOperator(String operatorName, String locationStr) {
+
+    if (operatorName.length() < 3) {
+      MessageCli.OPERATOR_NOT_CREATED_INVALID_OPERATOR_NAME.printMessage(operatorName);
+      return;
+    }
+
     Location location = Location.fromString(locationStr);
     if (location == null) {
       MessageCli.OPERATOR_NOT_CREATED_INVALID_LOCATION.printMessage(locationStr);
