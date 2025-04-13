@@ -105,15 +105,15 @@ public class OperatorManagementSystem {
   }
 
     public void viewActivities(String operatorId) {
-      // String searchId = operatorId.toLowerCase(); // Convert once for consistency
+      String searchId = operatorId.toLowerCase(); // Convert once for consistency
       
-      // for (Operator op : operators) {
-      //     if (op.id.toLowerCase().equals(searchId)) { // Exact match found
-      //         MessageCli.ACTIVITIES_FOUND.printMessage("are", "no", "ies", ".");
-      //         return;
-      //     }
+      for (Operator op : operators) {
+          if (op.id.toLowerCase().equals(searchId)) { // Exact match found
+              MessageCli.ACTIVITIES_FOUND.printMessage("are", "no", "ies", ".");
+              return;
+          }
           
-      // }
+      }
 
       MessageCli.OPERATOR_NOT_FOUND.printMessage(operatorId);
   }
