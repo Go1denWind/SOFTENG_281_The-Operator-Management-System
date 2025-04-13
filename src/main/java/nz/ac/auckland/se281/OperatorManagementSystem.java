@@ -38,7 +38,7 @@ public class OperatorManagementSystem {
       for (Operator op : operators) {
         if (op.location.toLowerCase().contains(normalizedKeyword) || 
         op.name.toLowerCase().contains(normalizedKeyword) ||
-        op.id.toLowerCase().contains(normalizedKeyword)) {  // Add this line
+        op.id.toLowerCase().contains(normalizedKeyword)) {  
         matchingOperators.add(op);
     }
     }
@@ -108,7 +108,7 @@ public class OperatorManagementSystem {
       String searchId = operatorId.toLowerCase(); // Convert once for consistency
       
       for (Operator op : operators) {
-          if (op.id.toLowerCase().equals(searchId)) { // Exact match found
+          if (op.id.toLowerCase().equals(searchId) ) { // Exact match found
               MessageCli.ACTIVITIES_FOUND.printMessage("are", "no", "ies", ".");
               return;
           }
@@ -124,7 +124,18 @@ public class OperatorManagementSystem {
     MessageCli.ACTIVITY_NOT_CREATED_INVALID_ACTIVITY_NAME.printMessage(activityName);
     return;
   }
+  Operator targetOperator = null;
+  for (Operator op : operators) {
+    if (op.id.equals(operatorId)) {
+      targetOperator = op;
+      break;
+    }
   }
+  if (targetOperator == null) {
+    MessageCli.ACTIVITY_NOT_CREATED_INVALID_OPERATOR_ID.printMessage(operatorId);
+    return;
+  }
+}
   
 
   public void searchActivities(String keyword) {
