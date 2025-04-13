@@ -120,10 +120,10 @@ public class OperatorManagementSystem {
 
   public void createActivity(String activityName, String activityType, String operatorId) {
 
-  // if ( activityName.length() < 3) {
-  //   MessageCli.ACTIVITY_NOT_CREATED_INVALID_ACTIVITY_NAME.printMessage(activityName);
-  //   return;
-  // }
+  if ( activityName.length() < 3) {
+    MessageCli.ACTIVITY_NOT_CREATED_INVALID_ACTIVITY_NAME.printMessage(activityName);
+    return;
+  }
   }
   
 
