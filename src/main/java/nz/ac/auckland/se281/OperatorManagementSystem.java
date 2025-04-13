@@ -104,13 +104,28 @@ public class OperatorManagementSystem {
     MessageCli.OPERATOR_CREATED.printMessage(operatorName, operatorId, locationAsString);
   }
 
-  public void viewActivities(String operatorId) {
-    // TODO implement
+    public void viewActivities(String operatorId) {
+      // String searchId = operatorId.toLowerCase(); // Convert once for consistency
+      
+      // for (Operator op : operators) {
+      //     if (op.id.toLowerCase().equals(searchId)) { // Exact match found
+      //         MessageCli.ACTIVITIES_FOUND.printMessage("are", "no", "ies", ".");
+      //         return;
+      //     }
+          
+      // }
+
+      MessageCli.OPERATOR_NOT_FOUND.printMessage(operatorId);
   }
 
   public void createActivity(String activityName, String activityType, String operatorId) {
-    // TODO implement
+
+  // if ( activityName.length() < 3) {
+  //   MessageCli.ACTIVITY_NOT_CREATED_INVALID_ACTIVITY_NAME.printMessage(activityName);
+  //   return;
+  // }
   }
+  
 
   public void searchActivities(String keyword) {
     // TODO implement
