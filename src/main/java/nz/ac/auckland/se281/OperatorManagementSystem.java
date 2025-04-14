@@ -7,7 +7,7 @@ import nz.ac.auckland.se281.Types.Location;
 public class OperatorManagementSystem {
 
   private List<Operator> operators = new ArrayList<>();
-  
+
   // Array to track the number of operators per location
   private int[] locationCounts = new int[Location.values().length];
 
@@ -121,12 +121,22 @@ public class OperatorManagementSystem {
       return;
     }
 
-    // add a activity string behind the opearator id start with 001
-    // if a aciticty is not suplaicted , put it in 002,and keep going.
-    // the fourth input of message is the operator name.
-  
+    // for (Activity act : targetOperator.activities) {
+    //   if (act.name.equalsIgnoreCase(activityName)) {
+    //     MessageCli.ACTIVITY_NOT_CREATED_ALREADY_EXISTS.printMessage(activityName, operatorId);
+    //     return;
+    //   }
+    // }
 
-   
+    int activityCount = targetOperator.activities.size() + 1;
+    String sequence = String.format("%03d", activityCount);
+    String activityId = operatorId + "-" + sequence;
+
+    Activity newActivity = new Activity(activityName, activityType, activityId);
+    targetOperator.activities.add(newActivity);
+
+    MessageCli.ACTIVITY_CREATED.printMessage(
+        activityName, activityId, activityType, targetOperator.name);
   }
 
   public void searchActivities(String keyword) {
