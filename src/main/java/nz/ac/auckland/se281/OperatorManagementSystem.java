@@ -6,21 +6,8 @@ import nz.ac.auckland.se281.Types.Location;
 
 public class OperatorManagementSystem {
 
-  // Inner class representing an Operator
-  private class Operator {
-    private String name;
-    private String id;
-    private String location;
-
-    public Operator(String name, String id, String location) {
-      this.name = name;
-      this.id = id;
-      this.location = location;
-    }
-  }
-
-  // List to store all operators
   private List<Operator> operators = new ArrayList<>();
+  
   // Array to track the number of operators per location
   private int[] locationCounts = new int[Location.values().length];
 
@@ -32,18 +19,17 @@ public class OperatorManagementSystem {
 
     if (keyword.equals("*")) {
       matchingOperators = new ArrayList<>(operators);
-    } else {   
-      
+    } else {
+
       String normalizedKeyword = keyword.trim().toLowerCase();
       for (Operator op : operators) {
-        if (op.location.toLowerCase().contains(normalizedKeyword) || 
-        op.name.toLowerCase().contains(normalizedKeyword) ||
-        op.id.toLowerCase().contains(normalizedKeyword)) {  
-        matchingOperators.add(op);
+        if (op.location.toLowerCase().contains(normalizedKeyword)
+            || op.name.toLowerCase().contains(normalizedKeyword)
+            || op.id.toLowerCase().contains(normalizedKeyword)) {
+          matchingOperators.add(op);
+        }
+      }
     }
-    }
-}
-    
 
     if (matchingOperators.isEmpty()) {
       MessageCli.OPERATORS_FOUND.printMessage("are", "no", "s", ".");
@@ -104,39 +90,44 @@ public class OperatorManagementSystem {
     MessageCli.OPERATOR_CREATED.printMessage(operatorName, operatorId, locationAsString);
   }
 
-    public void viewActivities(String operatorId) {
-      String searchId = operatorId.toLowerCase(); // Convert once for consistency
-      
-      for (Operator op : operators) {
-          if (op.id.toLowerCase().equals(searchId) ) { // Exact match found
-              MessageCli.ACTIVITIES_FOUND.printMessage("are", "no", "ies", ".");
-              return;
-          }
-          
-      }
+  public void viewActivities(String operatorId) {
+    String searchId = operatorId.toLowerCase(); // Convert once for consistency
 
-      MessageCli.OPERATOR_NOT_FOUND.printMessage(operatorId);
+    for (Operator op : operators) {
+      if (op.id.toLowerCase().equals(searchId)) { // Exact match found
+        MessageCli.ACTIVITIES_FOUND.printMessage("are", "no", "ies", ".");
+        return;
+      }
+    }
+
+    MessageCli.OPERATOR_NOT_FOUND.printMessage(operatorId);
   }
 
   public void createActivity(String activityName, String activityType, String operatorId) {
 
-  if ( activityName.length() < 3) {
-    MessageCli.ACTIVITY_NOT_CREATED_INVALID_ACTIVITY_NAME.printMessage(activityName);
-    return;
-  }
-  Operator targetOperator = null;
-  for (Operator op : operators) {
-    if (op.id.equals(operatorId)) {
-      targetOperator = op;
-      break;
+    if (activityName.length() < 3) {
+      MessageCli.ACTIVITY_NOT_CREATED_INVALID_ACTIVITY_NAME.printMessage(activityName);
+      return;
     }
-  }
-  if (targetOperator == null) {
-    MessageCli.ACTIVITY_NOT_CREATED_INVALID_OPERATOR_ID.printMessage(operatorId);
-    return;
-  }
-}
+    Operator targetOperator = null;
+    for (Operator op : operators) {
+      if (op.id.equals(operatorId)) {
+        targetOperator = op;
+        break;
+      }
+    }
+    if (targetOperator == null) {
+      MessageCli.ACTIVITY_NOT_CREATED_INVALID_OPERATOR_ID.printMessage(operatorId);
+      return;
+    }
+
+    // add a activity string behind the opearator id start with 001
+    // if a aciticty is not suplaicted , put it in 002,and keep going.
+    // the fourth input of message is the operator name.
   
+
+   
+  }
 
   public void searchActivities(String keyword) {
     // TODO implement
