@@ -120,18 +120,17 @@ public class OperatorManagementSystem {
       MessageCli.ACTIVITY_NOT_CREATED_INVALID_OPERATOR_ID.printMessage(operatorId);
       return;
     }
-
-    // for (Activity act : targetOperator.activities) {
-    //   if (act.name.equalsIgnoreCase(activityName)) {
-    //     MessageCli.ACTIVITY_NOT_CREATED_ALREADY_EXISTS.printMessage(activityName, operatorId);
-    //     return;
-    //   }
-    // }
-
     int activityCount = targetOperator.activities.size() + 1;
     String sequence = String.format("%03d", activityCount);
     String activityId = operatorId + "-" + sequence;
 
+
+for (Activity act : targetOperator.activities) {
+  if (act.name.equalsIgnoreCase(activityName)) {
+    MessageCli.OPERATOR_NOT_CREATED_ALREADY_EXISTS_SAME_LOCATION.printMessage(activityName, operatorId);
+    return;
+  }
+}
     Activity newActivity = new Activity(activityName, activityType, activityId);
     targetOperator.activities.add(newActivity);
 
@@ -140,8 +139,35 @@ public class OperatorManagementSystem {
   }
 
   public void searchActivities(String keyword) {
-    // TODO implement
-  }
+      List<Activity> found = new ArrayList<>();
+    
+      for (Operator op : operators) {
+        for (Activity act : op.activities) {
+          if (keyword.equals("*") || act.name.toLowerCase().contains(keyword.toLowerCase())) {
+            found.add(act);
+          }
+        }
+      }
+    
+      String verb = found.size() == 1 ? "is" : "are";
+      String suffix = found.size() == 1 ? "y" : "ies";
+      MessageCli.ACTIVITIES_FOUND.printMessage(verb, String.valueOf(found.size()), suffix, ":");
+    
+      for (Activity act : found) {
+        String operatorName = findOperatorNameById(act.id);
+        MessageCli.ACTIVITY_ENTRY.printMessage(act.name, act.id, act.type, operatorName);
+      }
+    }
+    
+    private String findOperatorNameById(String activityId) {
+      for (Operator op : operators) {
+        if (activityId.startsWith(op.id)) {
+          return op.name;
+        }
+      }
+      return "";
+    }
+  
 
   public void addPublicReview(String activityId, String[] options) {
     // TODO implement
