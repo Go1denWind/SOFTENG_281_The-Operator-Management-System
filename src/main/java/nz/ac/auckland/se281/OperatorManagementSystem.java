@@ -153,32 +153,21 @@ for (Activity act : targetOperator.activities) {
   }
 
   public void searchActivities(String keyword) {
-      List<Activity> found = new ArrayList<>();
-    
-      for (Operator op : operators) {
-        for (Activity act : op.activities) {
-          if (keyword.equals("*") || act.name.toLowerCase().contains(keyword.toLowerCase())) {
-            found.add(act);
-          }
-        }
+  // if the keyword is "*", return all activities
+  if (keyword.equals("*")) {
+    for (Operator op : operators) {
+      if (op.activities.isEmpty()){
+        MessageCli.ACTIVITIES_FOUND.printMessage("are", "no", "ies", ".");
+        return;
       }
-    
-      
-    
-      for (Activity act : found) {
-        String operatorName = findOperatorNameById(act.id);
-        MessageCli.ACTIVITY_ENTRY.printMessage(act.name, act.id, act.type, operatorName);
-      }
+
     }
-    
-    private String findOperatorNameById(String activityId) {
-      for (Operator op : operators) {
-        if (activityId.startsWith(op.id)) {
-          return op.name;
-        }
-      }
-      return "";
+  } 
     }
+     
+    
+  
+    
   
 
   public void addPublicReview(String activityId, String[] options) {
