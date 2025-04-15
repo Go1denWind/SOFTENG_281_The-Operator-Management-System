@@ -154,58 +154,85 @@ for (Activity act : targetOperator.activities) {
         activityName, activityId, activityType, targetOperator.name);
   }
 
-
-    public void searchActivities(String keyword) {
-      List<Activity> matching = new ArrayList<>();
+      public void searchActivities(String keyword) {
+        List<Activity> matchingActivities = new ArrayList<>();
+        String normalizedKeyword = keyword.toLowerCase();
     
-      String kw = keyword.toLowerCase();
+        for (Operator op : operators) {
+            for (Activity act : op.activities) {
+                boolean matches = false;
     
-      for (Operator op : operators) {
-        for (Activity act : op.activities) {
-          boolean match = false;
+                if (keyword.equals("*")) {
+                    matches = true;
+                } else {
+                    // Check activity name (case-insensitive)
+                    if (act.name.toLowerCase().contains(normalizedKeyword)) {
+                        matches = true;
+                    }
+                    // Check activity type (case-insensitive)
+                    else if (act.type.toLowerCase().contains(normalizedKeyword)) {
+                        matches = true;
+                    }
+                    else {
+                        Location location = Location.fromString(op.location);
+                        if (location != null) {
+                            // Check English name (e.g., "Nelson")
+                            if (location.getNameEnglish().toLowerCase().contains(normalizedKeyword)) {
+                                matches = true;
+                            }
+                            // Check te reo name (e.g., "Whakatū")
+                            else if (location.getNameTeReo().toLowerCase().contains(normalizedKeyword)) {
+                                matches = true;
+                            }
+                            // Check abbreviation (e.g., "NSN")
+                            else if (location.getLocationAbbreviation().toLowerCase().contains(normalizedKeyword)) {
+                                matches = true;
+                            }
+                        }
+                    }
+                }
     
-          if (keyword.equals("*")) {
-            match = true;
-          } else {
-            if (act.name.toLowerCase().contains(kw)) {
-              match = true;
+                if (matches) {
+                    matchingActivities.add(act);
+                }
             }
-    
-            else if (act.type.toString().toLowerCase().contains(kw)) {
-              match = true;
-            }
-    
-            // Check if keyword appears in any form of the operator location
-            else if (op.location.toLowerCase().contains(kw)
-                || op.location.toLowerCase().contains(kw)
-                || op.location.toLowerCase().contains(kw)) {
-              match = true;
-            }
-          }
-    
-          if (match) {
-            matching.add(act);
-          }
         }
-      }
     
-      if (matching.isEmpty()) {
-        MessageCli.ACTIVITIES_FOUND.printMessage("are", "no", "ies", ".");
-        return;
-      }
+        // Rest of the method (output formatting) remains the same...
+        if (matchingActivities.isEmpty()) {
+            MessageCli.ACTIVITIES_FOUND.printMessage("are", "no", "ies", ".");
+            return;
+        }
     
-      // Handle correct wording for singular/plural result
-      String verb = matching.size() == 1 ? "is" : "are";
-      String suffix = matching.size() == 1 ? "y" : "ies";
-      String count = String.valueOf(matching.size());
+        String verb = matchingActivities.size() == 1 ? "is" : "are";
+        String suffix = matchingActivities.size() == 1 ? "y" : "ies";
+        String count = String.valueOf(matchingActivities.size());
     
-      MessageCli.ACTIVITIES_FOUND.printMessage(verb, count, suffix, ":");
+        MessageCli.ACTIVITIES_FOUND.printMessage(verb, count, suffix, ":");
     
-      // for (Activity a : matching) {
-      //   Operator op = findOperatorById(Activity.getOperatorIdFromActivityId(a.id));
-      //   MessageCli.ACTIVITY_ENTRY.printMessage(a.name, a.id, a.type.toString(), op.name);
-      // }
+        for (Activity act : matchingActivities) {
+            Operator op = findOperatorForActivity(act);
+            if (op != null) {
+                MessageCli.ACTIVITY_ENTRY.printMessage(
+                    act.name, 
+                    act.id, 
+                    act.type, 
+                    op.name
+                );
+            }
+        }
     }
+    
+    // Helper method to find the operator for an activity
+    private Operator findOperatorForActivity(Activity activity) {
+        for (Operator op : operators) {
+            if (op.activities.contains(activity)) {
+                return op;
+            }
+        }
+        return null;
+    }
+    
   
   
     
