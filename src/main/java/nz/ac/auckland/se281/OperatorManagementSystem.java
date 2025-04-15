@@ -94,12 +94,25 @@ public class OperatorManagementSystem {
     String searchId = operatorId.toLowerCase(); // Convert once for consistency
 
     for (Operator op : operators) {
-      if (op.id.toLowerCase().equals(searchId)) { // Exact match found
-        MessageCli.ACTIVITIES_FOUND.printMessage("are", "no", "ies", ".");
+      if (op.id.toLowerCase().equals(searchId)) { 
+        List <Activity> activities = op.activities;
+        if (activities.isEmpty()) {
+          MessageCli.ACTIVITIES_FOUND.printMessage("are", "no", "ies", ".");
+          return;
+        }
+    
+
+    String verb = activities.size() == 1 ? "is" : "are";
+    String suffix = activities.size() == 1 ? "y" : "ies";
+    
+    MessageCli.ACTIVITIES_FOUND.printMessage(verb, String.valueOf(activities.size()), suffix, ":");
+
+        for (Activity act : activities) {
+          MessageCli.ACTIVITY_ENTRY.printMessage(act.name, act.id, act.type, op.name);
+        }
         return;
       }
     }
-
     MessageCli.OPERATOR_NOT_FOUND.printMessage(operatorId);
   }
 
@@ -131,6 +144,7 @@ for (Activity act : targetOperator.activities) {
     return;
   }
 }
+
     Activity newActivity = new Activity(activityName, activityType, activityId);
     targetOperator.activities.add(newActivity);
 
@@ -149,9 +163,7 @@ for (Activity act : targetOperator.activities) {
         }
       }
     
-      String verb = found.size() == 1 ? "is" : "are";
-      String suffix = found.size() == 1 ? "y" : "ies";
-      MessageCli.ACTIVITIES_FOUND.printMessage(verb, String.valueOf(found.size()), suffix, ":");
+      
     
       for (Activity act : found) {
         String operatorName = findOperatorNameById(act.id);
