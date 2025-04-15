@@ -2,6 +2,8 @@ package nz.ac.auckland.se281;
 
 import java.util.ArrayList;
 import java.util.List;
+
+import nz.ac.auckland.se281.Types.ActivityType;
 import nz.ac.auckland.se281.Types.Location;
 
 public class OperatorManagementSystem {
@@ -152,20 +154,59 @@ for (Activity act : targetOperator.activities) {
         activityName, activityId, activityType, targetOperator.name);
   }
 
-  public void searchActivities(String keyword) {
-  // if the keyword is "*", return all activities
-  if (keyword.equals("*")) {
-    for (Operator op : operators) {
-      if (op.activities.isEmpty()){
+
+    public void searchActivities(String keyword) {
+      List<Activity> matching = new ArrayList<>();
+    
+      String kw = keyword.toLowerCase();
+    
+      for (Operator op : operators) {
+        for (Activity act : op.activities) {
+          boolean match = false;
+    
+          if (keyword.equals("*")) {
+            match = true;
+          } else {
+            if (act.name.toLowerCase().contains(kw)) {
+              match = true;
+            }
+    
+            else if (act.type.toString().toLowerCase().contains(kw)) {
+              match = true;
+            }
+    
+            // Check if keyword appears in any form of the operator location
+            else if (op.location.toLowerCase().contains(kw)
+                || op.location.toLowerCase().contains(kw)
+                || op.location.toLowerCase().contains(kw)) {
+              match = true;
+            }
+          }
+    
+          if (match) {
+            matching.add(act);
+          }
+        }
+      }
+    
+      if (matching.isEmpty()) {
         MessageCli.ACTIVITIES_FOUND.printMessage("are", "no", "ies", ".");
         return;
       }
-
-    }
-  } 
-    }
-     
     
+      // Handle correct wording for singular/plural result
+      String verb = matching.size() == 1 ? "is" : "are";
+      String suffix = matching.size() == 1 ? "y" : "ies";
+      String count = String.valueOf(matching.size());
+    
+      MessageCli.ACTIVITIES_FOUND.printMessage(verb, count, suffix, ":");
+    
+      // for (Activity a : matching) {
+      //   Operator op = findOperatorById(Activity.getOperatorIdFromActivityId(a.id));
+      //   MessageCli.ACTIVITY_ENTRY.printMessage(a.name, a.id, a.type.toString(), op.name);
+      // }
+    }
+  
   
     
   
