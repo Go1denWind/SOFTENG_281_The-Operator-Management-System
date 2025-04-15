@@ -3,7 +3,6 @@ package nz.ac.auckland.se281;
 import java.util.ArrayList;
 import java.util.List;
 
-import nz.ac.auckland.se281.Types.ActivityType;
 import nz.ac.auckland.se281.Types.Location;
 
 public class OperatorManagementSystem {
@@ -154,49 +153,52 @@ for (Activity act : targetOperator.activities) {
         activityName, activityId, activityType, targetOperator.name);
   }
 
-      public void searchActivities(String keyword) {
-        List<Activity> matchingActivities = new ArrayList<>();
-        String normalizedKeyword = keyword.toLowerCase();
-    
-        for (Operator op : operators) {
-            for (Activity act : op.activities) {
-                boolean matches = false;
-    
-                if (keyword.equals("*")) {
-                    matches = true;
-                } else {
-                    // Check activity name (case-insensitive)
-                    if (act.name.toLowerCase().contains(normalizedKeyword)) {
-                        matches = true;
-                    }
-                    // Check activity type (case-insensitive)
-                    else if (act.type.toLowerCase().contains(normalizedKeyword)) {
-                        matches = true;
-                    }
-                    else {
-                        Location location = Location.fromString(op.location);
-                        if (location != null) {
-                            // Check English name (e.g., "Nelson")
-                            if (location.getNameEnglish().toLowerCase().contains(normalizedKeyword)) {
-                                matches = true;
-                            }
-                            // Check te reo name (e.g., "Whakatū")
-                            else if (location.getNameTeReo().toLowerCase().contains(normalizedKeyword)) {
-                                matches = true;
-                            }
-                            // Check abbreviation (e.g., "NSN")
-                            else if (location.getLocationAbbreviation().toLowerCase().contains(normalizedKeyword)) {
-                                matches = true;
-                            }
-                        }
-                    }
-                }
-    
-                if (matches) {
-                    matchingActivities.add(act);
-                }
+  public void searchActivities(String keyword) {
+    List<Activity> matchingActivities = new ArrayList<>();
+    String normalizedKeyword = keyword.toLowerCase();
+
+    for (Operator op : operators) {
+        // Convert stored location string to Location enum
+        Location location = null;
+        for (Location loc : Location.values()) {
+            if (loc.getFullName().equalsIgnoreCase(op.location) 
+                || loc.getNameEnglish().equalsIgnoreCase(op.location)
+                || loc.getNameTeReo().equalsIgnoreCase(op.location)) {
+                location = loc;
+                break;
             }
         }
+
+        for (Activity act : op.activities) {
+            boolean matches = false;
+
+            if (keyword.equals("*")) {
+                matches = true;
+            } else {
+                // Check activity name
+                if (act.name.toLowerCase().contains(normalizedKeyword)) {
+                    matches = true;
+                }
+                // Check activity type
+                else if (act.type.toLowerCase().contains(normalizedKeyword)) {
+                    matches = true;
+                }
+                // Check location information
+                else if (location != null) {
+                    if (location.getNameEnglish().toLowerCase().contains(normalizedKeyword) ||
+                        location.getNameTeReo().toLowerCase().contains(normalizedKeyword) ||
+                        location.getLocationAbbreviation().toLowerCase().contains(normalizedKeyword)) {
+                        matches = true;
+                    }
+                }
+            }
+
+            if (matches) {
+                matchingActivities.add(act);
+            }
+        }
+    }
+
     
         // Rest of the method (output formatting) remains the same...
         if (matchingActivities.isEmpty()) {
@@ -223,7 +225,6 @@ for (Activity act : targetOperator.activities) {
         }
     }
     
-    // Helper method to find the operator for an activity
     private Operator findOperatorForActivity(Activity activity) {
         for (Operator op : operators) {
             if (op.activities.contains(activity)) {
