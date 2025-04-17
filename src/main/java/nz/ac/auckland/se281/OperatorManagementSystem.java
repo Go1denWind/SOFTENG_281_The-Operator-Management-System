@@ -2,12 +2,12 @@ package nz.ac.auckland.se281;
 
 import java.util.ArrayList;
 import java.util.List;
-
 import nz.ac.auckland.se281.Types.Location;
 
 public class OperatorManagementSystem {
 
   private List<Operator> operators = new ArrayList<>();
+
 
   // Array to track the number of operators per location
   private int[] locationCounts = new int[Location.values().length];
@@ -92,21 +92,23 @@ public class OperatorManagementSystem {
   }
 
   public void viewActivities(String operatorId) {
-    String searchId = operatorId.toLowerCase(); // Convert once for consistency
+    String searchId = operatorId.toLowerCase();
+    // By going through the Opeator loops, if the searchId is the same as the the operatorId, we
+    // will add it to the Activity String and if its empty, then we output...
 
     for (Operator op : operators) {
-      if (op.id.toLowerCase().equals(searchId)) { 
-        List <Activity> activities = op.activities;
+      if (op.id.toLowerCase().equals(searchId)) {
+        List<Activity> activities = op.activities;
         if (activities.isEmpty()) {
           MessageCli.ACTIVITIES_FOUND.printMessage("are", "no", "ies", ".");
           return;
         }
-    
 
-    String verb = activities.size() == 1 ? "is" : "are";
-    String suffix = activities.size() == 1 ? "y" : "ies";
-    
-    MessageCli.ACTIVITIES_FOUND.printMessage(verb, String.valueOf(activities.size()), suffix, ":");
+        String verb = activities.size() == 1 ? "is" : "are";
+        String suffix = activities.size() == 1 ? "y" : "ies";
+
+        MessageCli.ACTIVITIES_FOUND.printMessage(
+            verb, String.valueOf(activities.size()), suffix, ":");
 
         for (Activity act : activities) {
           MessageCli.ACTIVITY_ENTRY.printMessage(act.name, act.id, act.type, op.name);
@@ -138,13 +140,13 @@ public class OperatorManagementSystem {
     String sequence = String.format("%03d", activityCount);
     String activityId = operatorId + "-" + sequence;
 
-
-for (Activity act : targetOperator.activities) {
-  if (act.name.equalsIgnoreCase(activityName)) {
-    MessageCli.OPERATOR_NOT_CREATED_ALREADY_EXISTS_SAME_LOCATION.printMessage(activityName, operatorId);
-    return;
-  }
-}
+    for (Activity act : targetOperator.activities) {
+      if (act.name.equalsIgnoreCase(activityName)) {
+        MessageCli.OPERATOR_NOT_CREATED_ALREADY_EXISTS_SAME_LOCATION.printMessage(
+            activityName, operatorId);
+        return;
+      }
+    }
 
     Activity newActivity = new Activity(activityName, activityType, activityId);
     targetOperator.activities.add(newActivity);
@@ -158,89 +160,127 @@ for (Activity act : targetOperator.activities) {
     String normalizedKeyword = keyword.toLowerCase();
 
     for (Operator op : operators) {
-        // Convert stored location string to Location enum
-        Location location = null;
-        for (Location loc : Location.values()) {
-            if (loc.getFullName().equalsIgnoreCase(op.location) 
-                || loc.getNameEnglish().equalsIgnoreCase(op.location)
-                || loc.getNameTeReo().equalsIgnoreCase(op.location)) {
-                location = loc;
-                break;
+      // Convert stored location string to Location enum
+      Location location = null;
+      for (Location loc : Location.values()) {
+        if (loc.getFullName().equalsIgnoreCase(op.location)
+            || loc.getNameEnglish().equalsIgnoreCase(op.location)
+            || loc.getNameTeReo().equalsIgnoreCase(op.location)) {
+          location = loc;
+          break;
+        }
+      }
+
+      for (Activity act : op.activities) {
+        boolean matches = false;
+
+        if (keyword.equals("*")) {
+          matches = true;
+        } else {
+          // Check activity name
+          if (act.name.toLowerCase().contains(normalizedKeyword)) {
+            matches = true;
+          }
+          // Check activity type
+          else if (act.type.toLowerCase().contains(normalizedKeyword)) {
+            matches = true;
+          }
+          // Check location information
+          else if (location != null) {
+            if (location.getNameEnglish().toLowerCase().contains(normalizedKeyword)
+                || location.getNameTeReo().toLowerCase().contains(normalizedKeyword)
+                || location.getLocationAbbreviation().toLowerCase().contains(normalizedKeyword)) {
+              matches = true;
             }
+          }
         }
 
-        for (Activity act : op.activities) {
-            boolean matches = false;
-
-            if (keyword.equals("*")) {
-                matches = true;
-            } else {
-                // Check activity name
-                if (act.name.toLowerCase().contains(normalizedKeyword)) {
-                    matches = true;
-                }
-                // Check activity type
-                else if (act.type.toLowerCase().contains(normalizedKeyword)) {
-                    matches = true;
-                }
-                // Check location information
-                else if (location != null) {
-                    if (location.getNameEnglish().toLowerCase().contains(normalizedKeyword) ||
-                        location.getNameTeReo().toLowerCase().contains(normalizedKeyword) ||
-                        location.getLocationAbbreviation().toLowerCase().contains(normalizedKeyword)) {
-                        matches = true;
-                    }
-                }
-            }
-
-            if (matches) {
-                matchingActivities.add(act);
-            }
+        if (matches) {
+          matchingActivities.add(act);
         }
+      }
     }
 
-    
-        // Rest of the method (output formatting) remains the same...
-        if (matchingActivities.isEmpty()) {
-            MessageCli.ACTIVITIES_FOUND.printMessage("are", "no", "ies", ".");
-            return;
-        }
-    
-        String verb = matchingActivities.size() == 1 ? "is" : "are";
-        String suffix = matchingActivities.size() == 1 ? "y" : "ies";
-        String count = String.valueOf(matchingActivities.size());
-    
-        MessageCli.ACTIVITIES_FOUND.printMessage(verb, count, suffix, ":");
-    
-        for (Activity act : matchingActivities) {
-            Operator op = findOperatorForActivity(act);
-            if (op != null) {
-                MessageCli.ACTIVITY_ENTRY.printMessage(
-                    act.name, 
-                    act.id, 
-                    act.type, 
-                    op.name
-                );
-            }
-        }
+    // Rest of the method (output formatting) remains the same...
+    if (matchingActivities.isEmpty()) {
+      MessageCli.ACTIVITIES_FOUND.printMessage("are", "no", "ies", ".");
+      return;
     }
-    
-    private Operator findOperatorForActivity(Activity activity) {
-        for (Operator op : operators) {
-            if (op.activities.contains(activity)) {
-                return op;
-            }
-        }
-        return null;
-    }
-    
-  
-  
-    
-  
 
-  public void addPublicReview(String activityId, String[] options) {
-    // TODO implement
+    String verb = matchingActivities.size() == 1 ? "is" : "are";
+    String suffix = matchingActivities.size() == 1 ? "y" : "ies";
+    String count = String.valueOf(matchingActivities.size());
+
+    MessageCli.ACTIVITIES_FOUND.printMessage(verb, count, suffix, ":");
+    // by using the findOperatorForActivity method, we can find the operator for each activity and
+    // print it out.
+    for (Activity act : matchingActivities) {
+      Operator op = findOperatorForActivity(act);
+      if (op != null) {
+        MessageCli.ACTIVITY_ENTRY.printMessage(act.name, act.id, act.type, op.name);
+      }
+    }
+  }
+
+  private Operator findOperatorForActivity(Activity activity) {
+    for (Operator op : operators) {
+      if (op.activities.contains(activity)) {
+        return op;
+      }
+    }
+    return null;
+  }
+
+  // String[] represents as String Array of options for the review
+
+  // Public Review are visible to everyone. They are added by customers who have experienced the
+  // activity,reviewer’s name, rating, and comments.
+  // Anonymous review wont print the name of the reviewer, but will print the rating and comments.
+  // Admin can endorse the review, which will get marked when printed.
+
+  // Private Review are only visible to the operator.They include the reviewer’s name, email,
+  // rating, and comments.
+  // The customer can also request a follow-up response from the operator, where a response is
+  // actioned to resolve the review.
+  // If the customer does not request a follow-up response, then the review is marked as resolved
+  // when printed (with the response “-“ used).
+
+  // Expert reviews are reviews that are added by experts in the field. They are visible to
+  // everyone.
+  // They include the reviewer’s name, rating, comments, and whether they recommend the activity.
+  // Experts can also upload images to support their review.
+
+
+    public void addPublicReview(String activityId, String[] options) {
+    
+     int nextReviewId = 0;
+
+      for(Operator op : operators) {
+        for (Activity act : op.activities){
+          if (act.id.equals(activityId)){
+          String reviewerName = options[0];
+          boolean isAnonymous = options[1].equalsIgnoreCase("y");
+          String rating = options[2];
+          String comment = options[3];
+
+          String reviewId = String.format("R-%03d", nextReviewId++); 
+
+
+          PublicReview review = new PublicReview(reviewId, rating, comment, reviewerName, isAnonymous);
+
+
+          act.reviews.add(review);
+    
+          MessageCli.REVIEW_ADDED.printMessage("Public", reviewId, activityId);
+          return;
+        }
+      }
+      
+    
+      MessageCli.REVIEW_NOT_ADDED_INVALID_ACTIVITY_ID.printMessage(activityId);
+    
+
+    }
   }
 
   public void addPrivateReview(String activityId, String[] options) {
@@ -252,8 +292,25 @@ for (Activity act : targetOperator.activities) {
   }
 
   public void displayReviews(String activityId) {
-    // TODO implement
+    //search for the activityId in the operators and then print the reviews for that activityId
+    for (Operator op : operators) {
+      for (Activity act : op.activities) {
+        if (act.id.equals(activityId)) {
+          List<Review> reviews = act.reviews;
+          if (reviews.isEmpty()) {
+            MessageCli.REVIEWS_FOUND.printMessage("are", "no", "s", act.name);
+            return;
+          
+        }
+      }
+    }
   }
+}
+  
+      
+    
+  
+
 
   public void endorseReview(String reviewId) {
     // TODO implement
