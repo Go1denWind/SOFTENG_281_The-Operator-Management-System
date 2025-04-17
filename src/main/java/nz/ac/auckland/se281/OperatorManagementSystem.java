@@ -231,7 +231,7 @@ public class OperatorManagementSystem {
     return null;
   }
 
-  // String[] represents as String Array of options for the review
+ 
 
   // Public Review are visible to everyone. They are added by customers who have experienced the
   // activity,reviewer’s name, rating, and comments.
@@ -263,7 +263,7 @@ public void addPublicReview(String activityId, String[] options) {
         String reviewId = act.getNextReviewId();
         String fullReviewId = activityId + "-" + reviewId;
 
-        PublicReview review = new PublicReview(reviewId, rating, comment, reviewerName, isAnonymous);
+        PublicReview review = new PublicReview(fullReviewId,reviewId, rating, comment, reviewerName, isAnonymous);
         act.reviews.add(review);
 
         MessageCli.REVIEW_ADDED.printMessage("Public", fullReviewId, act.name);
@@ -290,7 +290,7 @@ public void addPublicReview(String activityId, String[] options) {
 
     
             
-            PrivateReview review = new PrivateReview(reviewId, rating, comment, name, email, needsFollowUp);
+            PrivateReview review = new PrivateReview(fullReviewId,reviewId, rating, comment, name, email, needsFollowUp);
             act.reviews.add(review);
 
             MessageCli.REVIEW_ADDED.printMessage("Private", fullReviewId, act.name);
@@ -316,7 +316,7 @@ public void addPublicReview(String activityId, String[] options) {
             String fullReviewId = activityId + "-" + reviewId;
     
            
-            ExpertReview review = new ExpertReview(reviewId, rating, comment, name, recommends);
+            ExpertReview review = new ExpertReview(fullReviewId,reviewId, rating, comment, name, recommends);
             act.reviews.add(review);
     
             MessageCli.REVIEW_ADDED.printMessage("Expert", fullReviewId, act.name);
@@ -334,15 +334,26 @@ public void addPublicReview(String activityId, String[] options) {
       for (Activity act : op.activities) {
         if (act.id.equals(activityId)) {
           List<Review> reviews = act.reviews;
-          if (reviews.isEmpty()) {
+
+          if (act.reviews.size() == 0) {
             MessageCli.REVIEWS_FOUND.printMessage("are", "no", "s", act.name);
             return;
-          
+          } else {
+            String verb = act.reviews.size() == 1 ? "is" : "are";
+          String suffix = act.reviews.size() == 1 ? "" : "s";
+          MessageCli.REVIEWS_FOUND.printMessage(verb, String.valueOf(act.reviews.size()), suffix, act.name);
+          }
+
+         
+          for (Review review : reviews) {
+            review.print();
+          }
+          return;
         }
       }
     }
   }
-}
+
   
       
     

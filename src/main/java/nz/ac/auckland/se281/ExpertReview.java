@@ -8,8 +8,8 @@ public class ExpertReview extends Review {
   private boolean recommend;
   private List<String> images = new ArrayList<>();
 
-  public ExpertReview(String id, String rating, String comment, String name, boolean recommend) {
-    super(id, rating, comment);
+  public ExpertReview(String fullReviewId, String id, String rating, String comment, String name, boolean recommend) {
+    super(fullReviewId, id, rating, comment);
     this.name = name;
     this.recommend = recommend;
   }
@@ -18,8 +18,11 @@ public class ExpertReview extends Review {
     images.add(imageName);
   }
 
+ 
   @Override
   public void print() {
-    // logic to print expert review
+    MessageCli.REVIEW_ENTRY_HEADER.printMessage(
+        String.valueOf(rating), "5", "Expert", id, name);
+    //System.out.println("\"" + comment + "\"");
   }
 }

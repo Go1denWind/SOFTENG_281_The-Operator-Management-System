@@ -6,8 +6,8 @@ public class PrivateReview extends Review {
   private boolean needsFollowUp;
   private String response = "-";
 
-  public PrivateReview(String id, String rating, String comment, String name, String email, boolean needsFollowUp) {
-    super(id, rating, comment);
+  public PrivateReview(String fullReviewId,String id, String rating, String comment, String name, String email, boolean needsFollowUp) {
+    super(fullReviewId, id, rating, comment);
     this.name = name;
     this.email = email;
     this.needsFollowUp = needsFollowUp;
@@ -19,7 +19,9 @@ public class PrivateReview extends Review {
 
   @Override
   public void print() {
-    // logic to print private review
+    MessageCli.REVIEW_ENTRY_HEADER.printMessage(
+        String.valueOf(rating), "5", "Private", id, name);
+   // System.out.println("\"" + comment + "\"");
   }
 }
 

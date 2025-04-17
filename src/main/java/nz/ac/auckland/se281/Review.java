@@ -13,14 +13,17 @@ package nz.ac.auckland.se281;
 // They include the reviewer’s name, rating, comments, and whether they recommend the activity.
 //Experts can also upload images to support their review.
 public abstract class Review {
+  protected String fullReviewId;
   protected String id;
   protected String rating;
   protected String comment;
+  
 
-  public Review(String id, String rating, String comment) {
+  public Review( String fullReviewId,String id, String rating, String comment) {
     this.id = id;
     this.rating = rating;
     this.comment = comment;
+    this.fullReviewId = fullReviewId;
   }
 
   public String getId() {
