@@ -278,12 +278,59 @@ public void addPublicReview(String activityId, String[] options) {
 }
 
   public void addPrivateReview(String activityId, String[] options) {
-    // TODO implement
+    int nextReviewId = 0;
+
+    for (Operator op : operators) {
+      for (Activity act : op.activities) {
+        if (act.id.equals(activityId)) {
+          String name = options[0];
+          String email = options[1];
+          String rating = options[2];
+          String comment = options[3];
+          boolean needsFollowUp = options[4].equalsIgnoreCase("y");
+  
+          String reviewId = String.format("R-%03d", nextReviewId++);
+  
+          PrivateReview review = new PrivateReview(reviewId, rating, comment, name, email, needsFollowUp);
+          act.reviews.add(review);
+  
+          MessageCli.REVIEW_ADDED.printMessage("Private", reviewId, activityId);
+          return;
+        }
+      }
+    }
+  
+  
+    MessageCli.REVIEW_NOT_ADDED_INVALID_ACTIVITY_ID.printMessage(activityId);
+
   }
+  
 
   public void addExpertReview(String activityId, String[] options) {
-    // TODO implement
+    int nextReviewId = 0;
+
+    for (Operator op : operators) {
+      for (Activity act : op.activities) {
+        if (act.id.equals(activityId)) {
+          String name = options[0];
+          String rating = options[1];
+          String comment = options[2];
+          boolean recommends = options[3].equalsIgnoreCase("y");
+  
+          String reviewId = String.format("R-%03d", nextReviewId++);
+  
+          ExpertReview review = new ExpertReview(reviewId, rating, comment, name, recommends);
+          act.reviews.add(review);
+  
+          MessageCli.REVIEW_ADDED.printMessage("Expert", reviewId, activityId);
+          return;
+        }
+      }
+    }
+  
+    MessageCli.REVIEW_NOT_ADDED_INVALID_ACTIVITY_ID.printMessage(activityId);
   }
+  
 
   public void displayReviews(String activityId) {
     //search for the activityId in the operators and then print the reviews for that activityId
