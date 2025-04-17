@@ -250,8 +250,6 @@ public class OperatorManagementSystem {
   // They include the reviewer’s name, rating, comments, and whether they recommend the activity.
   // Experts can also upload images to support their review.
 
-int reviewCount = 0;
-
 public void addPublicReview(String activityId, String[] options) {
 
   for (Operator op : operators) {
@@ -262,12 +260,11 @@ public void addPublicReview(String activityId, String[] options) {
         String rating = options[2];
         String comment = options[3];
 
-        String reviewId = String.format("R%d", ++reviewCount);
+        String reviewId = act.getNextReviewId();
+        String fullReviewId = activityId + "-" + reviewId;
 
         PublicReview review = new PublicReview(reviewId, rating, comment, reviewerName, isAnonymous);
         act.reviews.add(review);
-
-        String fullReviewId = activityId + "-" + reviewId;
 
         MessageCli.REVIEW_ADDED.printMessage("Public", fullReviewId, act.name);
         return;
@@ -287,12 +284,15 @@ public void addPublicReview(String activityId, String[] options) {
             String rating = options[2];
             String comment = options[3];
             boolean needsFollowUp = options[4].equalsIgnoreCase("y");
+
+            String reviewId = act.getNextReviewId();
+            String fullReviewId = activityId + "-" + reviewId;
+
     
-            String reviewId = String.format("R%d", ++reviewCount); // globally increasing ID
+            
             PrivateReview review = new PrivateReview(reviewId, rating, comment, name, email, needsFollowUp);
             act.reviews.add(review);
-    
-            String fullReviewId = activityId + "-" + reviewId;
+
             MessageCli.REVIEW_ADDED.printMessage("Private", fullReviewId, act.name);
             return;
           }
@@ -311,12 +311,14 @@ public void addPublicReview(String activityId, String[] options) {
             String rating = options[1];
             String comment = options[2];
             boolean recommends = options[3].equalsIgnoreCase("y");
+
+            String reviewId = act.getNextReviewId();
+            String fullReviewId = activityId + "-" + reviewId;
     
-            String reviewId = String.format("R%d", ++reviewCount);
+           
             ExpertReview review = new ExpertReview(reviewId, rating, comment, name, recommends);
             act.reviews.add(review);
     
-            String fullReviewId = activityId + "-" + reviewId;
             MessageCli.REVIEW_ADDED.printMessage("Expert", fullReviewId, act.name);
             return;
           }
