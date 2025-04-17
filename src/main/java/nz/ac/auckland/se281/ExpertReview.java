@@ -21,8 +21,9 @@ public class ExpertReview extends Review {
  
   @Override
   public void print() {
-    MessageCli.REVIEW_ENTRY_HEADER.printMessage(
-        String.valueOf(rating), "5", "Expert", id, name);
-    //System.out.println("\"" + comment + "\"");
+      MessageCli.REVIEW_ENTRY_HEADER.printMessage(
+          String.valueOf(rating), "5", "Expert", fullReviewId, name);
+      System.out.println("\"" + comment + "\"");
+      MessageCli.REVIEW_ENTRY_RECOMMENDED.printMessage();
+    }
   }
-}
