@@ -251,37 +251,31 @@ public class OperatorManagementSystem {
   // Experts can also upload images to support their review.
 
 
-    public void addPublicReview(String activityId, String[] options) {
-    
-     int nextReviewId = 0;
+public void addPublicReview(String activityId, String[] options) {
+  int nextReviewId = 0;
 
-      for(Operator op : operators) {
-        for (Activity act : op.activities){
-          if (act.id.equals(activityId)){
-          String reviewerName = options[0];
-          boolean isAnonymous = options[1].equalsIgnoreCase("y");
-          String rating = options[2];
-          String comment = options[3];
+  for (Operator op : operators) {
+    for (Activity act : op.activities) {
+      if (act.id.equals(activityId)) {
+        String reviewerName = options[0];
+        boolean isAnonymous = options[1].equalsIgnoreCase("y");
+        String rating = options[2];
+        String comment = options[3];
 
-          String reviewId = String.format("R-%03d", nextReviewId++); 
+        String reviewId = String.format("R-%03d", nextReviewId++);
 
+        PublicReview review = new PublicReview(reviewId, rating, comment, reviewerName, isAnonymous);
+        act.reviews.add(review);
 
-          PublicReview review = new PublicReview(reviewId, rating, comment, reviewerName, isAnonymous);
-
-
-          act.reviews.add(review);
-    
-          MessageCli.REVIEW_ADDED.printMessage("Public", reviewId, activityId);
-          return;
-        }
+        MessageCli.REVIEW_ADDED.printMessage("Public", reviewId, activityId);
+        return;
       }
-      
-    
-      MessageCli.REVIEW_NOT_ADDED_INVALID_ACTIVITY_ID.printMessage(activityId);
-    
-
     }
   }
+
+  // Only print this once after checking all activities
+  MessageCli.REVIEW_NOT_ADDED_INVALID_ACTIVITY_ID.printMessage(activityId);
+}
 
   public void addPrivateReview(String activityId, String[] options) {
     // TODO implement
