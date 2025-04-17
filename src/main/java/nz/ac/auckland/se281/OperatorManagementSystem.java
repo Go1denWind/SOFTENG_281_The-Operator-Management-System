@@ -290,7 +290,7 @@ public void addPublicReview(String activityId, String[] options) {
 
     
             
-            PrivateReview review = new PrivateReview(fullReviewId,reviewId, rating, comment, name, email, needsFollowUp);
+            PrivateReview review = new PrivateReview(fullReviewId, reviewId, rating, comment, name, email, needsFollowUp);
             act.reviews.add(review);
 
             MessageCli.REVIEW_ADDED.printMessage("Private", fullReviewId, act.name);

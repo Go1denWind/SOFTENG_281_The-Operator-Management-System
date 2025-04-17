@@ -11,6 +11,7 @@ public class PrivateReview extends Review {
     this.name = name;
     this.email = email;
     this.needsFollowUp = needsFollowUp;
+    this.response = "-";
   }
 
   public void respond(String responseText) {
@@ -20,8 +21,9 @@ public class PrivateReview extends Review {
   @Override
   public void print() {
     MessageCli.REVIEW_ENTRY_HEADER.printMessage(
-        String.valueOf(rating), "5", "Private", id, name);
-   // System.out.println("\"" + comment + "\"");
+        String.valueOf(rating), "5", "Private", fullReviewId, name);
+         MessageCli.REVIEW_ENTRY_RESOLVED.printMessage(response);
+    System.out.println("\"" + comment + "\"");
   }
 }
 
