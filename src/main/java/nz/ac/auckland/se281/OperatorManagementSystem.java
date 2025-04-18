@@ -267,6 +267,7 @@ public void addPublicReview(String activityId, String[] options) {
         act.reviews.add(review);
 
         MessageCli.REVIEW_ADDED.printMessage("Public", fullReviewId, act.name);
+
         return;
       }
     }
@@ -344,9 +345,12 @@ public void addPublicReview(String activityId, String[] options) {
           MessageCli.REVIEWS_FOUND.printMessage(verb, String.valueOf(act.reviews.size()), suffix, act.name);
           }
 
+          
+
          
           for (Review review : reviews) {
             review.print();
+            
           }
           return;
         }
@@ -360,13 +364,41 @@ public void addPublicReview(String activityId, String[] options) {
   
 
 
-  public void endorseReview(String reviewId) {
-    // TODO implement
+  public void endorseReview(String fullReviewId) {
+    for (Operator op : operators) {
+      for (Activity act : op.activities) {
+        for (Review rev : act.reviews) {
+          if (rev.fullReviewId.equals(fullReviewId)) {
+            if (rev instanceof PublicReview) {
+              ((PublicReview) rev).endorse();
+              return;
+            }
+          }
+        }
+      }
+    }
   }
+  
 
   public void resolveReview(String reviewId, String response) {
-    // TODO implement
-  }
+    // if the reviewId is not found, then we will print the invalID REVIEW iD and return.
+    for (Operator op : operators) {
+      for (Activity act : op.activities) {
+        for (Review rev : act.reviews) {
+          if (rev.fullReviewId.equals(reviewId)) {
+            if (rev instanceof PrivateReview) {
+              ((PrivateReview) rev).respond(response);
+              return;
+            } else {
+              MessageCli.REVIEW_NOT_RESOLVED.printMessage(reviewId);
+              return;
+            }
+          }
+        }
+      }
+    }
+    MessageCli.REVIEW_NOT_FOUND.printMessage(reviewId);
+    }
 
   public void uploadReviewImage(String reviewId, String imageName) {
     // TODO implement

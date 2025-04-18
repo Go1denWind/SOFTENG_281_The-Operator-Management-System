@@ -9,9 +9,11 @@ public class PublicReview extends Review {
     super(fullReviewId,id, rating, comment);
     this.name = name;
     this.isAnonymous = isAnonymous;
+
   }
 
   public void endorse() {
+    MessageCli.REVIEW_ENDORSED.printMessage(fullReviewId);
     isEndorsed = true;
   }
 
@@ -20,6 +22,10 @@ public void print() {
     MessageCli.REVIEW_ENTRY_HEADER.printMessage(
         String.valueOf(rating), "5", "Public", fullReviewId, name);
     System.out.println("\"" + comment + "\"");
+
+    if (isEndorsed) {
+      MessageCli.REVIEW_ENTRY_ENDORSED.printMessage();
+    }
 }
 }
 
