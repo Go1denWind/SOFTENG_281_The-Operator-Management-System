@@ -388,6 +388,7 @@ public void addPublicReview(String activityId, String[] options) {
           if (rev.fullReviewId.equals(reviewId)) {
             if (rev instanceof PrivateReview) {
               ((PrivateReview) rev).respond(response);
+              MessageCli.REVIEW_RESOLVED.printMessage(reviewId);
               return;
             } else {
               MessageCli.REVIEW_NOT_RESOLVED.printMessage(reviewId);
