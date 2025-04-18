@@ -402,8 +402,27 @@ public void addPublicReview(String activityId, String[] options) {
     }
 
   public void uploadReviewImage(String reviewId, String imageName) {
-    // TODO implement
+
+      for (Operator op : operators) {
+          for (Activity act : op.activities) {
+              for (Review rev : act.reviews) {
+                  if (rev.fullReviewId.equals(reviewId)) {
+                      if (rev instanceof ExpertReview) {
+                          ((ExpertReview) rev).addImage(imageName);
+                          return;
+                      } else {
+                          MessageCli.REVIEW_NOT_RESOLVED.printMessage(reviewId); // optional, or custom msg
+                          return;
+                      }
+                  }
+              }
+          }
+      }
+  
+      // If we reach here, no review was found
+      MessageCli.REVIEW_NOT_FOUND.printMessage(reviewId);
   }
+  
 
   public void displayTopActivities() {
     // TODO implement
