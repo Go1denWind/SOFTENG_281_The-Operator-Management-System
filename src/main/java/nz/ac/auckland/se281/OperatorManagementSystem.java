@@ -473,7 +473,7 @@ public void addPublicReview(String activityId, String[] options) {
             for (Operator op : operators) {
                 for (Activity act : op.activities) {
                     if (act.name.equals(activityName)) {
-                        MessageCli.TOP_ACTIVITY.printMessage(op.name, activityName, String.valueOf(topAverageRating));
+                        MessageCli.TOP_ACTIVITY.printMessage(op.location, activityName, String.valueOf(topAverageRating));
                         break;  // Stop searching after finding the matching activity
                     }
                 }
