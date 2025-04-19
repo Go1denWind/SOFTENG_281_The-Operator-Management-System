@@ -425,7 +425,45 @@ public void addPublicReview(String activityId, String[] options) {
   }
   
 
-  public void displayTopActivities() {
-    // TODO implement
-  }
+
+    public void displayTopActivities() {
+  //     for (Location location : Location.values()) {
+  //         List<Activity> activitiesInLocation = getActivitiesByLocation(location);
+  //         Activity topActivity = null;
+  //         double highestAvg = -1;
+  
+  //         for (Activity activity : activitiesInLocation) {
+  //             List<Review> reviews = activity.getReviews();
+  //             int total = 0;
+  //             int count = 0;
+  
+  //             for (Review review : reviews) {
+  //                 if (review instanceof PublicReview || review instanceof ExpertReview) {
+  //                     total += review.getRating();
+  //                     count++;
+  //                 }
+  //             }
+  
+  //             if (count > 0) {
+  //                 double avg = (double) total / count;
+  //                 if (avg > highestAvg) {
+  //                     highestAvg = avg;
+  //                     topActivity = activity;
+  //                 }
+  //             }
+  //         }
+  
+  //         if (topActivity == null) {
+  //             System.out.println("No reviewed activities found in " + location.getDisplayName() + ".");
+  //         } else {
+  //             System.out.printf(
+  //                 "Top reviewed activity in %s is '%s', with an average rating of %.0f%n",
+  //                 location.getDisplayName(),
+  //                 topActivity.getName(),
+  //                 highestAvg
+  //             );
+  //         }
+  //     }
+  // }
+   }
 }
