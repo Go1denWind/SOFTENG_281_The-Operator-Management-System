@@ -400,6 +400,7 @@ public void addPublicReview(String activityId, String[] options) {
         }
       }
     }
+    MessageCli.REVIEW_NOT_FOUND.printMessage(fullReviewId);
   }
   
 
