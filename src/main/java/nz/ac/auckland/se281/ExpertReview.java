@@ -21,6 +21,10 @@ public class ExpertReview extends Review {
   public List<String> getImages() {
     return images;
   }
+
+  public String getRating() {
+    return rating;
+}
  
   @Override
   public void print() {

@@ -424,46 +424,53 @@ public void addPublicReview(String activityId, String[] options) {
       MessageCli.REVIEW_NOT_FOUND.printMessage(reviewId);
   }
   
+  
 
+  public void displayTopActivities() {
+    if (operators.isEmpty()) {
+      MessageCli.NO_REVIEWED_ACTIVITIES.printMessage();
+      return;
+    }
 
-    public void displayTopActivities() {
-  //     for (Location location : Location.values()) {
-  //         List<Activity> activitiesInLocation = getActivitiesByLocation(location);
-  //         Activity topActivity = null;
-  //         double highestAvg = -1;
-  
-  //         for (Activity activity : activitiesInLocation) {
-  //             List<Review> reviews = activity.getReviews();
-  //             int total = 0;
-  //             int count = 0;
-  
-  //             for (Review review : reviews) {
-  //                 if (review instanceof PublicReview || review instanceof ExpertReview) {
-  //                     total += review.getRating();
-  //                     count++;
-  //                 }
-  //             }
-  
-  //             if (count > 0) {
-  //                 double avg = (double) total / count;
-  //                 if (avg > highestAvg) {
-  //                     highestAvg = avg;
-  //                     topActivity = activity;
-  //                 }
-  //             }
-  //         }
-  
-  //         if (topActivity == null) {
-  //             System.out.println("No reviewed activities found in " + location.getDisplayName() + ".");
-  //         } else {
-  //             System.out.printf(
-  //                 "Top reviewed activity in %s is '%s', with an average rating of %.0f%n",
-  //                 location.getDisplayName(),
-  //                 topActivity.getName(),
-  //                 highestAvg
-  //             );
-  //         }
-  //     }
-  // }
-   }
+    List<String> topActivityNames = new ArrayList<>();
+    int topAverageRating = 0;
+
+    // Iterate through each operator and their activities
+    for (Operator op : operators) {
+      for (Activity act : op.activities) {
+        if (!act.reviews.isEmpty()) {
+          int averageRating = act.getAverageRating();
+
+          // If we find a new top rating, reset the list and update the rating
+          if (averageRating > topAverageRating) {
+            topAverageRating = averageRating;
+            topActivityNames.clear(); // Clear previous top activities
+            topActivityNames.add(act.name);
+          }
+          // If the rating matches the current top, add the activity to the list
+          else if (averageRating == topAverageRating) {
+            topActivityNames.add(act.name);
+          }
+        }
+      }
+    }
+
+    if (topActivityNames.isEmpty()) {
+      MessageCli.NO_REVIEWED_ACTIVITIES.printMessage();
+    } else {
+      // Display the results for all top activities
+      for (String activityName : topActivityNames) {
+        // Find the operator who runs the top activity
+        for (Operator op : operators) {
+          for (Activity act : op.activities) {
+            if (act.name.equals(activityName)) {
+              MessageCli.TOP_ACTIVITY.printMessage(op.name, activityName, String.valueOf(topAverageRating));
+              break;
+            }
+          }
+        }
+      }
+    }
+  }
 }
+

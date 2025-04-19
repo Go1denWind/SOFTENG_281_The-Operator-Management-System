@@ -17,6 +17,10 @@ public class PublicReview extends Review {
     isEndorsed = true;
   }
 
+  public String getRating() {
+    return rating;
+}
+
   @Override
 public void print() {
     MessageCli.REVIEW_ENTRY_HEADER.printMessage(

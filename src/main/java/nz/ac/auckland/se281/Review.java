@@ -29,6 +29,10 @@ public abstract class Review {
   public String getId() {
     return id;
   }
+  
+  public String getRating() {
+    return rating;
+}
 
   public abstract void print(); // Implement in each subclass
 }
