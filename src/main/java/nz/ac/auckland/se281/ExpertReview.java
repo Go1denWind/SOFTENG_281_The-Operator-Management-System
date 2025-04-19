@@ -29,7 +29,7 @@ public class ExpertReview extends Review {
       System.out.println("\"" + comment + "\"");
       MessageCli.REVIEW_ENTRY_RECOMMENDED.printMessage();
         if (!images.isEmpty()) {
-          MessageCli.REVIEW_ENTRY_IMAGES.printMessage(String.join(", ", images));
+          MessageCli.REVIEW_ENTRY_IMAGES.printMessage(String.join(",", images));
         }
       }
     }
