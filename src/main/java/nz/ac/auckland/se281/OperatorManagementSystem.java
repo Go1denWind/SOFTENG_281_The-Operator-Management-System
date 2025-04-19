@@ -2,6 +2,8 @@ package nz.ac.auckland.se281;
 
 import java.util.ArrayList;
 import java.util.List;
+
+import nz.ac.auckland.se281.Types.ActivityType;
 import nz.ac.auckland.se281.Types.Location;
 
 public class OperatorManagementSystem {
@@ -119,32 +121,32 @@ public class OperatorManagementSystem {
     MessageCli.OPERATOR_NOT_FOUND.printMessage(operatorId);
   }
 
-  public void createActivity(String activityName, String activityType, String operatorId) {
 
-    activityName = activityName.trim();
+    public void createActivity(String activityName, String activityType, String operatorId) {
+      activityName = activityName.trim();
+    
+      if (activityName.length() < 3) {
+        MessageCli.ACTIVITY_NOT_CREATED_INVALID_ACTIVITY_NAME.printMessage(activityName);
+        return;
+      }
+    
+      Operator targetOperator = null;
+      for (Operator op : operators) {
+        if (op.id.equals(operatorId)) {
+          targetOperator = op;
+          break;
+        }
+      }
+    
+      if (targetOperator == null) {
+        MessageCli.ACTIVITY_NOT_CREATED_INVALID_OPERATOR_ID.printMessage(operatorId);
+        return;
+      }
+    
+      // ✅ Move this logic here
+      Types.ActivityType activityTypeEnum = Types.ActivityType.fromString(activityType.trim());
 
-    if (activityName.length() < 3) {
-      MessageCli.ACTIVITY_NOT_CREATED_INVALID_ACTIVITY_NAME.printMessage(activityName);
-      return;
-    }
-    Operator targetOperator = null;
-    for (Operator op : operators) {
-      if (op.id.equals(operatorId)) {
-        targetOperator = op;
-        break;
-      }
-    }
-    if (targetOperator == null) {
-      MessageCli.ACTIVITY_NOT_CREATED_INVALID_OPERATOR_ID.printMessage(operatorId);
-      return;
-      //if the activityType is not on the enum, then we say Other.
-    } else {
-      try {
-        Location.valueOf(activityType.toUpperCase());
-      } catch (IllegalArgumentException e) {
-        activityType = "Other";
-      }
-    }
+      activityType = activityTypeEnum.toString(); // This sets it to capitalized e.g. "Adventure"
     int activityCount = targetOperator.activities.size() + 1;
     String sequence = String.format("%03d", activityCount);
     String activityId = operatorId + "-" + sequence;
