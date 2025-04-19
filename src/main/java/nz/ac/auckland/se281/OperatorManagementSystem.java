@@ -167,6 +167,8 @@ public class OperatorManagementSystem {
   }
 
   public void searchActivities(String keyword) {
+
+    keyword = keyword.trim();
     List<Activity> matchingActivities = new ArrayList<>();
     String normalizedKeyword = keyword.toLowerCase();
 
@@ -261,6 +263,8 @@ public class OperatorManagementSystem {
   // They include the reviewer’s name, rating, comments, and whether they recommend the activity.
   // Experts can also upload images to support their review.
 
+  
+
 public void addPublicReview(String activityId, String[] options) {
 
   for (Operator op : operators) {
@@ -270,6 +274,8 @@ public void addPublicReview(String activityId, String[] options) {
         boolean isAnonymous = options[1].equalsIgnoreCase("y");
         String rating = options[2];
         String comment = options[3];
+
+        
 
         String reviewId = act.getNextReviewId();
         String fullReviewId = activityId + "-" + reviewId;
@@ -299,6 +305,8 @@ public void addPublicReview(String activityId, String[] options) {
 
             String reviewId = act.getNextReviewId();
             String fullReviewId = activityId + "-" + reviewId;
+            
+            
 
     
             

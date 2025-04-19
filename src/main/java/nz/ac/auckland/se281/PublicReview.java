@@ -2,7 +2,7 @@ package nz.ac.auckland.se281;
 
 public class PublicReview extends Review {
   private String name;
-  private boolean isAnonymous;
+  private boolean isAnonymous = false;
   private boolean isEndorsed = false;
 
   public PublicReview(String fullReviewId,String id, String rating, String comment, String name, boolean isAnonymous) {
@@ -21,18 +21,33 @@ public class PublicReview extends Review {
     return rating;
 }
 
-  @Override
+
+
+@Override
 public void print() {
+  int ratingInt = Integer.parseInt(rating);
+
+  if (ratingInt < 1) {
+    ratingInt = 1;
+  } else if (ratingInt > 5) {
+    ratingInt = 5;
+  }
+
+  if (isAnonymous) {
     MessageCli.REVIEW_ENTRY_HEADER.printMessage(
-        String.valueOf(rating), "5", "Public", fullReviewId, name);
-    System.out.println("\"" + comment + "\"");
+        String.valueOf(ratingInt), "5", "Public", fullReviewId, "Anonymous");
+  } else {
+    MessageCli.REVIEW_ENTRY_HEADER.printMessage(
+        String.valueOf(ratingInt), "5", "Public", fullReviewId, name);
+  }
 
-    if (isEndorsed) {
-      MessageCli.REVIEW_ENTRY_ENDORSED.printMessage();
-    }
+  System.out.println("\"" + comment + "\"");
+
+  if (isEndorsed) {
+    MessageCli.REVIEW_ENTRY_ENDORSED.printMessage();
+  }
 }
 }
-
 
 //Public Review are visible to everyone. They are added by customers who have experienced the
   // activity,reviewer’s name, rating, and comments.

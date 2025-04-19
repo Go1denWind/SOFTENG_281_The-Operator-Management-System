@@ -28,8 +28,17 @@ public class ExpertReview extends Review {
  
   @Override
   public void print() {
+
+    int ratingInt = Integer.parseInt(rating);
+
+if (ratingInt < 1) {
+  ratingInt = 1;
+} else if (ratingInt > 5) {
+  ratingInt = 5;
+}
       MessageCli.REVIEW_ENTRY_HEADER.printMessage(
-          String.valueOf(rating), "5", "Expert", fullReviewId, name);
+        
+          String.valueOf(ratingInt), "5", "Expert", fullReviewId, name);
       System.out.println("\"" + comment + "\"");
       MessageCli.REVIEW_ENTRY_RECOMMENDED.printMessage();
         if (!images.isEmpty()) {
