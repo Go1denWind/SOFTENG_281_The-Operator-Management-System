@@ -409,6 +409,7 @@ public void addPublicReview(String activityId, String[] options) {
                   if (rev.fullReviewId.equals(reviewId)) {
                       if (rev instanceof ExpertReview) {
                           ((ExpertReview) rev).addImage(imageName);
+                          MessageCli.REVIEW_IMAGE_ADDED.printMessage(imageName, reviewId);
                           return;
                       } else {
                           MessageCli.REVIEW_NOT_RESOLVED.printMessage(reviewId); // optional, or custom msg

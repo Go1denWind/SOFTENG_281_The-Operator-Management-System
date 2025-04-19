@@ -18,6 +18,9 @@ public class ExpertReview extends Review {
     images.add(imageName);
   }
 
+  public List<String> getImages() {
+    return images;
+  }
  
   @Override
   public void print() {
@@ -25,5 +28,9 @@ public class ExpertReview extends Review {
           String.valueOf(rating), "5", "Expert", fullReviewId, name);
       System.out.println("\"" + comment + "\"");
       MessageCli.REVIEW_ENTRY_RECOMMENDED.printMessage();
+        if (!images.isEmpty()) {
+          MessageCli.REVIEW_ENTRY_IMAGES.printMessage(String.join(", ", images));
+        }
+      }
     }
-  }
+  
