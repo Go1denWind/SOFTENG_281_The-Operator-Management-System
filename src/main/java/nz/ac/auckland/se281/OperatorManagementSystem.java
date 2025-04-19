@@ -137,6 +137,13 @@ public class OperatorManagementSystem {
     if (targetOperator == null) {
       MessageCli.ACTIVITY_NOT_CREATED_INVALID_OPERATOR_ID.printMessage(operatorId);
       return;
+      //if the activityType is not on the enum, then we say Other.
+    } else {
+      try {
+        Location.valueOf(activityType.toUpperCase());
+      } catch (IllegalArgumentException e) {
+        activityType = "Other";
+      }
     }
     int activityCount = targetOperator.activities.size() + 1;
     String sequence = String.format("%03d", activityCount);
