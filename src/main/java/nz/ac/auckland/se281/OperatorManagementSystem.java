@@ -391,8 +391,12 @@ public void addPublicReview(String activityId, String[] options) {
             if (rev instanceof PublicReview) {
               ((PublicReview) rev).endorse();
               return;
-            }
+            }else {
+              MessageCli.REVIEW_NOT_ENDORSED.printMessage(fullReviewId);
+              return;
+
           }
+        }
         }
       }
     }
