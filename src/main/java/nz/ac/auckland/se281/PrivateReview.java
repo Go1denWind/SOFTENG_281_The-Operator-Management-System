@@ -16,23 +16,25 @@ public class PrivateReview extends Review {
 
   public void respond(String responseText) {
     response = responseText;
+    this.needsFollowUp = false;
   }
 
   
   @Override
-  public void print() {
-    int ratingInt = Integer.parseInt(rating);
+public void print() {
+  int ratingInt = Integer.parseInt(rating);
+  if (ratingInt < 1) ratingInt = 1;
+  else if (ratingInt > 5) ratingInt = 5;
 
-    if (ratingInt < 1) {
-      ratingInt = 1;
-    } else if (ratingInt > 5) {
-      ratingInt = 5;
-    }
+  MessageCli.REVIEW_ENTRY_HEADER.printMessage(
+      String.valueOf(ratingInt), "5", "Private", fullReviewId, name);
+  System.out.println("\"" + comment + "\"");
 
-    MessageCli.REVIEW_ENTRY_HEADER.printMessage(
-        String.valueOf(ratingInt), "5", "Private", fullReviewId, name);
-         MessageCli.REVIEW_ENTRY_RESOLVED.printMessage(response);
-    System.out.println("\"" + comment + "\"");
+  if (needsFollowUp) {
+    MessageCli.REVIEW_ENTRY_FOLLOW_UP.printMessage(email);
+  } else {
+    MessageCli.REVIEW_ENTRY_RESOLVED.printMessage(response);
   }
+}
 }
 
