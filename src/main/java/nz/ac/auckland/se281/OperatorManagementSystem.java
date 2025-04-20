@@ -475,41 +475,53 @@ public class OperatorManagementSystem {
   }
 }
 
-
 // Feedback
 // Formatting
-// src/main/java/nz/ac/auckland/se281/OperatorManagementSystem.java:195: This brace is not correctly placed.
+// src/main/java/nz/ac/auckland/se281/OperatorManagementSystem.java:195: This brace is not correctly
+// placed.
 
 // src/main/java/nz/ac/auckland/se281/PrivateReview.java:33: This statement is missing braces.
 
 // src/main/java/nz/ac/auckland/se281/PrivateReview.java:32: This statement is missing braces.
 
-// src/main/java/nz/ac/auckland/se281/OperatorManagementSystem.java:191: This brace is not correctly placed.
+// src/main/java/nz/ac/auckland/se281/OperatorManagementSystem.java:191: This brace is not correctly
+// placed.
 
-// src/main/java/nz/ac/auckland/se281/OperatorManagementSystem.java:441: This brace is not correctly placed.
+// src/main/java/nz/ac/auckland/se281/OperatorManagementSystem.java:441: This brace is not correctly
+// placed.
 
 // Commenting
 // src/main/java/nz/ac/auckland/se281/PublicReview.java:30: This method is not commented enough.
 
-// src/main/java/nz/ac/auckland/se281/OperatorManagementSystem.java:298: This method is not commented enough.
+// src/main/java/nz/ac/auckland/se281/OperatorManagementSystem.java:298: This method is not
+// commented enough.
 
 // src/main/java/nz/ac/auckland/se281/PrivateReview.java:30: This method is not commented enough.
 
-// src/main/java/nz/ac/auckland/se281/OperatorManagementSystem.java:351: This method is not commented enough.
+// src/main/java/nz/ac/auckland/se281/OperatorManagementSystem.java:351: This method is not
+// commented enough.
 
 // Private Instances
-// src/main/java/nz/ac/auckland/se281/Activity.java:7: This instance should have a different access modifier.
+// src/main/java/nz/ac/auckland/se281/Activity.java:7: This instance should have a different access
+// modifier.
 
-// src/main/java/nz/ac/auckland/se281/Operator.java:11: This instance should have a different access modifier.
+// src/main/java/nz/ac/auckland/se281/Operator.java:11: This instance should have a different access
+// modifier.
 
-// src/main/java/nz/ac/auckland/se281/Activity.java:9: This instance should have a different access modifier.
+// src/main/java/nz/ac/auckland/se281/Activity.java:9: This instance should have a different access
+// modifier.
 
-// src/main/java/nz/ac/auckland/se281/Activity.java:8: This instance should have a different access modifier.
+// src/main/java/nz/ac/auckland/se281/Activity.java:8: This instance should have a different access
+// modifier.
 
-// src/main/java/nz/ac/auckland/se281/Operator.java:9: This instance should have a different access modifier.
+// src/main/java/nz/ac/auckland/se281/Operator.java:9: This instance should have a different access
+// modifier.
 
-// src/main/java/nz/ac/auckland/se281/Activity.java:10: This instance should have a different access modifier.
+// src/main/java/nz/ac/auckland/se281/Activity.java:10: This instance should have a different access
+// modifier.
 
-// src/main/java/nz/ac/auckland/se281/Operator.java:8: This instance should have a different access modifier.
+// src/main/java/nz/ac/auckland/se281/Operator.java:8: This instance should have a different access
+// modifier.
 
-// src/main/java/nz/ac/auckland/se281/Operator.java:10: This instance should have a different access modifier.
+// src/main/java/nz/ac/auckland/se281/Operator.java:10: This instance should have a different access
+// modifier.
