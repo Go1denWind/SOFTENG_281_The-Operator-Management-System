@@ -35,10 +35,12 @@ public class PrivateReview extends Review {
     MessageCli.REVIEW_ENTRY_HEADER.printMessage(
         String.valueOf(ratingInt), "5", "Private", fullReviewId, name);
     System.out.println("\"" + comment + "\"");
+//If it needs follow up, print the email address of the reviewer
 
     if (needsFollowUp) {
       MessageCli.REVIEW_ENTRY_FOLLOW_UP.printMessage(email);
     } else {
+      // If it doesn't need follow up, print the response text
       MessageCli.REVIEW_ENTRY_RESOLVED.printMessage(response);
     }
   }

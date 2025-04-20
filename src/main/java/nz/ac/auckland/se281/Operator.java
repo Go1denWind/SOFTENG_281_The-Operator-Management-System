@@ -5,10 +5,10 @@ import java.util.List;
 
 public class Operator {
 
-  public String name;
-  public String id;
-  public String location;
-  public List<Activity> activities = new ArrayList<>();
+  protected String name;
+  protected String id;
+  protected String location;
+  protected List<Activity> activities = new ArrayList<>();
 
   public Operator(String name, String id, String location) {
     this.name = name;

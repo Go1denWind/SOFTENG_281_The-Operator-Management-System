@@ -37,9 +37,11 @@ public class PublicReview extends Review {
     }
 
     if (isAnonymous) {
+      // If the review is anonymous, print "Anonymous" instead of the name
       MessageCli.REVIEW_ENTRY_HEADER.printMessage(
           String.valueOf(ratingInt), "5", "Public", fullReviewId, "Anonymous");
     } else {
+      // If the review is not anonymous, print the name of the reviewer
       MessageCli.REVIEW_ENTRY_HEADER.printMessage(
           String.valueOf(ratingInt), "5", "Public", fullReviewId, name);
     }
@@ -51,8 +53,3 @@ public class PublicReview extends Review {
     }
   }
 }
-
-// Public Review are visible to everyone. They are added by customers who have experienced the
-  // activity,reviewer’s name, rating, and comments.
-  // Anonymous review wont print the name of the reviewer, but will print the rating and comments.
-  // Admin can endorse the review, which will get marked when printed.
