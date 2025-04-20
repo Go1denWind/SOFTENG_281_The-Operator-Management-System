@@ -2,14 +2,11 @@ package nz.ac.auckland.se281;
 
 import java.util.ArrayList;
 import java.util.List;
-
-import nz.ac.auckland.se281.Types.ActivityType;
 import nz.ac.auckland.se281.Types.Location;
 
 public class OperatorManagementSystem {
 
   private List<Operator> operators = new ArrayList<>();
-
 
   // Array to track the number of operators per location
   private int[] locationCounts = new int[Location.values().length];
@@ -95,11 +92,10 @@ public class OperatorManagementSystem {
 
   public void viewActivities(String operatorId) {
     String searchId = operatorId.toLowerCase();
-    // By going through the Opeator loops, if the searchId is the same as the the operatorId, we
-    // will add it to the Activity String and if its empty, then we output...
 
     for (Operator op : operators) {
       if (op.id.toLowerCase().equals(searchId)) {
+        // Store the operator's activities
         List<Activity> activities = op.activities;
         if (activities.isEmpty()) {
           MessageCli.ACTIVITIES_FOUND.printMessage("are", "no", "ies", ".");
@@ -108,7 +104,7 @@ public class OperatorManagementSystem {
 
         String verb = activities.size() == 1 ? "is" : "are";
         String suffix = activities.size() == 1 ? "y" : "ies";
-
+        // Retutn the String representation of the size of the activities.
         MessageCli.ACTIVITIES_FOUND.printMessage(
             verb, String.valueOf(activities.size()), suffix, ":");
 
@@ -121,32 +117,31 @@ public class OperatorManagementSystem {
     MessageCli.OPERATOR_NOT_FOUND.printMessage(operatorId);
   }
 
+  public void createActivity(String activityName, String activityType, String operatorId) {
+    activityName = activityName.trim();
 
-    public void createActivity(String activityName, String activityType, String operatorId) {
-      activityName = activityName.trim();
-    
-      if (activityName.length() < 3) {
-        MessageCli.ACTIVITY_NOT_CREATED_INVALID_ACTIVITY_NAME.printMessage(activityName);
-        return;
-      }
-    
-      Operator targetOperator = null;
-      for (Operator op : operators) {
-        if (op.id.equals(operatorId)) {
-          targetOperator = op;
-          break;
-        }
-      }
-    
-      if (targetOperator == null) {
-        MessageCli.ACTIVITY_NOT_CREATED_INVALID_OPERATOR_ID.printMessage(operatorId);
-        return;
-      }
-    
-      // ✅ Move this logic here
-      Types.ActivityType activityTypeEnum = Types.ActivityType.fromString(activityType.trim());
+    if (activityName.length() < 3) {
+      MessageCli.ACTIVITY_NOT_CREATED_INVALID_ACTIVITY_NAME.printMessage(activityName);
+      return;
+    }
 
-      activityType = activityTypeEnum.toString(); // This sets it to capitalized e.g. "Adventure"
+    Operator targetOperator = null;
+    for (Operator op : operators) {
+      if (op.id.equals(operatorId)) {
+        targetOperator = op;
+        break;
+      }
+    }
+
+    if (targetOperator == null) {
+      MessageCli.ACTIVITY_NOT_CREATED_INVALID_OPERATOR_ID.printMessage(operatorId);
+      return;
+    }
+
+    // ✅ Move this logic here
+    Types.ActivityType activityTypeEnum = Types.ActivityType.fromString(activityType.trim());
+
+    activityType = activityTypeEnum.toString(); // This sets it to capitalized e.g. "Adventure"
     int activityCount = targetOperator.activities.size() + 1;
     String sequence = String.format("%03d", activityCount);
     String activityId = operatorId + "-" + sequence;
@@ -244,143 +239,114 @@ public class OperatorManagementSystem {
     return null;
   }
 
- 
+  public void addPublicReview(String activityId, String[] options) {
 
-  // Public Review are visible to everyone. They are added by customers who have experienced the
-  // activity,reviewer’s name, rating, and comments.
-  // Anonymous review wont print the name of the reviewer, but will print the rating and comments.
-  // Admin can endorse the review, which will get marked when printed.
+    for (Operator op : operators) {
+      for (Activity act : op.activities) {
+        if (act.id.equals(activityId)) {
+          String reviewerName = options[0];
+          boolean isAnonymous = options[1].equalsIgnoreCase("y");
+          String rating = options[2];
+          String comment = options[3];
 
-  // Private Review are only visible to the operator.They include the reviewer’s name, email,
-  // rating, and comments.
-  // The customer can also request a follow-up response from the operator, where a response is
-  // actioned to resolve the review.
-  // If the customer does not request a follow-up response, then the review is marked as resolved
-  // when printed (with the response “-“ used).
+          String reviewId = act.getNextReviewId();
+          String fullReviewId = activityId + "-" + reviewId;
 
-  // Expert reviews are reviews that are added by experts in the field. They are visible to
-  // everyone.
-  // They include the reviewer’s name, rating, comments, and whether they recommend the activity.
-  // Experts can also upload images to support their review.
+          PublicReview review =
+              new PublicReview(fullReviewId, reviewId, rating, comment, reviewerName, isAnonymous);
+          act.reviews.add(review);
 
-  
+          MessageCli.REVIEW_ADDED.printMessage("Public", fullReviewId, act.name);
 
-public void addPublicReview(String activityId, String[] options) {
-
-  for (Operator op : operators) {
-    for (Activity act : op.activities) {
-      if (act.id.equals(activityId)) {
-        String reviewerName = options[0];
-        boolean isAnonymous = options[1].equalsIgnoreCase("y");
-        String rating = options[2];
-        String comment = options[3];
-
-        
-
-        String reviewId = act.getNextReviewId();
-        String fullReviewId = activityId + "-" + reviewId;
-
-        PublicReview review = new PublicReview(fullReviewId,reviewId, rating, comment, reviewerName, isAnonymous);
-        act.reviews.add(review);
-
-        MessageCli.REVIEW_ADDED.printMessage("Public", fullReviewId, act.name);
-
-        return;
+          return;
+        }
       }
     }
+
+    // Only print this once after checking all activities
+    MessageCli.REVIEW_NOT_ADDED_INVALID_ACTIVITY_ID.printMessage(activityId);
   }
 
-  // Only print this once after checking all activities
-  MessageCli.REVIEW_NOT_ADDED_INVALID_ACTIVITY_ID.printMessage(activityId);
-}
-    public void addPrivateReview(String activityId, String[] options) {
-      for (Operator op : operators) {
-        for (Activity act : op.activities) {
-          if (act.id.equals(activityId)) {
-            String name = options[0];
-            String email = options[1];
-            String rating = options[2];
-            String comment = options[3];
-            boolean needsFollowUp = options[4].equalsIgnoreCase("y");
+  public void addPrivateReview(String activityId, String[] options) {
+    for (Operator op : operators) {
+      for (Activity act : op.activities) {
+        if (act.id.equals(activityId)) {
+          String name = options[0];
+          String email = options[1];
+          String rating = options[2];
+          String comment = options[3];
+          boolean needsFollowUp = options[4].equalsIgnoreCase("y");
 
-            String reviewId = act.getNextReviewId();
-            String fullReviewId = activityId + "-" + reviewId;
-            
-            
+          String reviewId = act.getNextReviewId();
+          String fullReviewId = activityId + "-" + reviewId;
 
-    
-            
-            PrivateReview review = new PrivateReview(fullReviewId, reviewId, rating, comment, name, email, needsFollowUp);
-            act.reviews.add(review);
+          // Add the review to the activity's reviews list
+          PrivateReview review =
+              new PrivateReview(
+                  fullReviewId, reviewId, rating, comment, name, email, needsFollowUp);
+          act.reviews.add(review);
 
-            MessageCli.REVIEW_ADDED.printMessage("Private", fullReviewId, act.name);
-            return;
-          }
+          MessageCli.REVIEW_ADDED.printMessage("Private", fullReviewId, act.name);
+          return;
         }
       }
-    
-      MessageCli.REVIEW_NOT_ADDED_INVALID_ACTIVITY_ID.printMessage(activityId);
     }
-  
 
-    public void addExpertReview(String activityId, String[] options) {
-      for (Operator op : operators) {
-        for (Activity act : op.activities) {
-          if (act.id.equals(activityId)) {
-            String name = options[0];
-            String rating = options[1];
-            String comment = options[2];
-            boolean recommends = options[3].equalsIgnoreCase("y");
+    MessageCli.REVIEW_NOT_ADDED_INVALID_ACTIVITY_ID.printMessage(activityId);
+  }
 
-            String reviewId = act.getNextReviewId();
-            String fullReviewId = activityId + "-" + reviewId;
-    
-           
-            ExpertReview review = new ExpertReview(fullReviewId,reviewId, rating, comment, name, recommends);
-            act.reviews.add(review);
-    
-            MessageCli.REVIEW_ADDED.printMessage("Expert", fullReviewId, act.name);
-            return;
-          }
+  public void addExpertReview(String activityId, String[] options) {
+    for (Operator op : operators) {
+      for (Activity act : op.activities) {
+        if (act.id.equals(activityId)) {
+          String name = options[0];
+          String rating = options[1];
+          String comment = options[2];
+          boolean recommends = options[3].equalsIgnoreCase("y");
+
+          String reviewId = act.getNextReviewId();
+          String fullReviewId = activityId + "-" + reviewId;
+
+          ExpertReview review =
+              new ExpertReview(fullReviewId, reviewId, rating, comment, name, recommends);
+          act.reviews.add(review);
+
+          MessageCli.REVIEW_ADDED.printMessage("Expert", fullReviewId, act.name);
+          return;
         }
       }
-    
-      MessageCli.REVIEW_NOT_ADDED_INVALID_ACTIVITY_ID.printMessage(activityId);
     }
 
-    public void displayReviews(String activityId) {
-      for (Operator op : operators) {
-        for (Activity act : op.activities) {
-          if (act.id.equals(activityId)) {
-            List<Review> reviews = act.reviews;
-    
-            if (reviews.isEmpty()) {
-              MessageCli.REVIEWS_FOUND.printMessage("are", "no", "s", act.name);
-              return;
-            }
-    
-            String verb = reviews.size() == 1 ? "is" : "are";
-            String suffix = reviews.size() == 1 ? "" : "s";
-            MessageCli.REVIEWS_FOUND.printMessage(verb, String.valueOf(reviews.size()), suffix, act.name);
-    
-            for (Review review : reviews) {
-              review.print();
-            }
+    MessageCli.REVIEW_NOT_ADDED_INVALID_ACTIVITY_ID.printMessage(activityId);
+  }
+
+  public void displayReviews(String activityId) {
+    for (Operator op : operators) {
+      for (Activity act : op.activities) {
+        if (act.id.equals(activityId)) {
+          List<Review> reviews = act.reviews;
+
+          if (reviews.isEmpty()) {
+            MessageCli.REVIEWS_FOUND.printMessage("are", "no", "s", act.name);
             return;
           }
+
+          String verb = reviews.size() == 1 ? "is" : "are";
+          String suffix = reviews.size() == 1 ? "" : "s";
+          MessageCli.REVIEWS_FOUND.printMessage(
+              verb, String.valueOf(reviews.size()), suffix, act.name);
+          // find the reviews for the which activity and print them out.
+          for (Review review : reviews) {
+            review.print();
+          }
+          return;
         }
       }
-    
-      // Only reached if no matching activityId found at all
-      MessageCli.ACTIVITY_NOT_FOUND.printMessage(activityId);
     }
-    
 
-  
-      
-    
-  
-
+    // Only reached if no matching activityId found at all
+    MessageCli.ACTIVITY_NOT_FOUND.printMessage(activityId);
+  }
 
   public void endorseReview(String fullReviewId) {
     for (Operator op : operators) {
@@ -390,18 +356,16 @@ public void addPublicReview(String activityId, String[] options) {
             if (rev instanceof PublicReview) {
               ((PublicReview) rev).endorse();
               return;
-            }else {
+            } else {
               MessageCli.REVIEW_NOT_ENDORSED.printMessage(fullReviewId);
               return;
-
+            }
           }
         }
       }
     }
+    MessageCli.REVIEW_NOT_FOUND.printMessage(fullReviewId);
   }
-  MessageCli.REVIEW_NOT_FOUND.printMessage(fullReviewId);
-  }
-  
 
   public void resolveReview(String reviewId, String response) {
     // if the reviewId is not found, then we will print the invalID REVIEW iD and return.
@@ -422,39 +386,37 @@ public void addPublicReview(String activityId, String[] options) {
       }
     }
     MessageCli.REVIEW_NOT_FOUND.printMessage(reviewId);
-    }
+  }
 
   public void uploadReviewImage(String reviewId, String imageName) {
 
-      for (Operator op : operators) {
-          for (Activity act : op.activities) {
-              for (Review rev : act.reviews) {
-                  if (rev.fullReviewId.equals(reviewId)) {
-                      if (rev instanceof ExpertReview) {
-                          ((ExpertReview) rev).addImage(imageName);
-                          MessageCli.REVIEW_IMAGE_ADDED.printMessage(imageName, reviewId);
-                          return;
-                      } else {
-                          MessageCli.REVIEW_IMAGE_NOT_ADDED_NOT_EXPERT.printMessage(reviewId); // optional, or custom msg
-                          return;
-                      }
-                  }
-              }
+    for (Operator op : operators) {
+      for (Activity act : op.activities) {
+        for (Review rev : act.reviews) {
+          if (rev.fullReviewId.equals(reviewId)) {
+            if (rev instanceof ExpertReview) {
+              ((ExpertReview) rev).addImage(imageName);
+              MessageCli.REVIEW_IMAGE_ADDED.printMessage(imageName, reviewId);
+              return;
+            } else {
+              MessageCli.REVIEW_IMAGE_NOT_ADDED_NOT_EXPERT.printMessage(
+                  reviewId); // optional, or custom msg
+              return;
+            }
           }
+        }
       }
-  
-      // If we reach here, no review was found
-      MessageCli.REVIEW_NOT_FOUND.printMessage(reviewId);
+    }
+
+    // If we reach here, no review was found
+    MessageCli.REVIEW_NOT_FOUND.printMessage(reviewId);
   }
-  
-  
 
   public void displayTopActivities() {
     if (operators.isEmpty()) {
-        MessageCli.NO_REVIEWED_ACTIVITIES.printMessage();
-        return;
+      MessageCli.NO_REVIEWED_ACTIVITIES.printMessage();
+      return;
     }
-    
 
     List<String> topActivityNames = new ArrayList<>();
     int topAverageRating = 0;
@@ -462,48 +424,50 @@ public void addPublicReview(String activityId, String[] options) {
 
     // Iterate through each operator and their activities
     for (Operator op : operators) {
-        boolean operatorHasReviewedActivities = false; // Flag to check if the operator has reviewed activities
-        
-        for (Activity act : op.activities) {
-          
-            if (!act.reviews.isEmpty()) {
-                reviewedActivitiesFound = true;  // Mark that we've found reviewed activities
-                int averageRating = act.getAverageRating();
+      boolean operatorHasReviewedActivities =
+          false; // Flag to check if the operator has reviewed activities
 
-                // If we find a new top rating, reset the list and update the rating
-                if (averageRating > topAverageRating) {
-                    topAverageRating = averageRating;
-                    topActivityNames.clear(); // Clear previous top activities
-                    topActivityNames.add(act.name);
-                }
-                // If the rating matches the current top, add the activity to the list
-                else if (averageRating == topAverageRating) {
-                    topActivityNames.add(act.name);
-                }
+      for (Activity act : op.activities) {
 
-                operatorHasReviewedActivities = true; // Mark operator as having reviewed activities
-            }
+        if (!act.reviews.isEmpty()) {
+          reviewedActivitiesFound = true; // Mark that we've found reviewed activities
+          int averageRating = act.getAverageRating();
+
+          // If we find a new top rating, reset the list and update the rating
+          if (averageRating > topAverageRating) {
+            topAverageRating = averageRating;
+            topActivityNames.clear(); // Clear previous top activities
+            topActivityNames.add(act.name);
+          }
+          // If the rating matches the current top, add the activity to the list
+          else if (averageRating == topAverageRating) {
+            topActivityNames.add(act.name);
+          }
+
+          operatorHasReviewedActivities = true; // Mark operator as having reviewed activities
         }
+      }
 
-        // If no reviewed activities are found for this operator, print the location-specific message
-        if (!operatorHasReviewedActivities) {
-            MessageCli.NO_REVIEWED_ACTIVITIES.printMessage(op.location);
-        }
+      // If no reviewed activities are found for this operator, print the location-specific message
+      if (!operatorHasReviewedActivities) {
+        MessageCli.NO_REVIEWED_ACTIVITIES.printMessage(op.location);
+      }
     }
 
     // Handle the case when reviewed activities are found, and we have top activities to display
     if (reviewedActivitiesFound) {
-        for (String activityName : topActivityNames) {
-            // Find the operator who runs the top activity
-            for (Operator op : operators) {
-                for (Activity act : op.activities) {
-                    if (act.name.equals(activityName)) {
-                        MessageCli.TOP_ACTIVITY.printMessage(op.location, activityName, String.valueOf(topAverageRating));
-                        break;  // Stop searching after finding the matching activity
-                    }
-                }
+      for (String activityName : topActivityNames) {
+        // Find the operator who runs the top activity
+        for (Operator op : operators) {
+          for (Activity act : op.activities) {
+            if (act.name.equals(activityName)) {
+              MessageCli.TOP_ACTIVITY.printMessage(
+                  op.location, activityName, String.valueOf(topAverageRating));
+              break; // Stop searching after finding the matching activity
             }
+          }
         }
+      }
     }
-}
+  }
 }
