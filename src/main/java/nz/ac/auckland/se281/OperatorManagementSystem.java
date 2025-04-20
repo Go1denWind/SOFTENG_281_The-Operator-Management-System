@@ -436,7 +436,7 @@ public void addPublicReview(String activityId, String[] options) {
                           MessageCli.REVIEW_IMAGE_ADDED.printMessage(imageName, reviewId);
                           return;
                       } else {
-                          MessageCli.REVIEW_NOT_RESOLVED.printMessage(reviewId); // optional, or custom msg
+                          MessageCli.REVIEW_IMAGE_NOT_ADDED_NOT_EXPERT.printMessage(reviewId); // optional, or custom msg
                           return;
                       }
                   }
