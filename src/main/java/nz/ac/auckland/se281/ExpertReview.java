@@ -26,24 +26,27 @@ public class ExpertReview extends Review {
     return rating;
 }
  
-  @Override
-  public void print() {
+@Override
+public void print() {
+  int ratingInt = Integer.parseInt(rating);
+  if (ratingInt < 1) {
+    ratingInt = 1;
+  } else if (ratingInt > 5) {
+    ratingInt = 5;
+  }
 
-    int ratingInt = Integer.parseInt(rating);
+  MessageCli.REVIEW_ENTRY_HEADER.printMessage(
+      String.valueOf(ratingInt), "5", "Expert", fullReviewId, name);
+  System.out.println("\"" + comment + "\"");
 
-if (ratingInt < 1) {
-  ratingInt = 1;
-} else if (ratingInt > 5) {
-  ratingInt = 5;
+  // ✅ Always print recommendation status if recommend == true
+  if (recommend) {
+    MessageCli.REVIEW_ENTRY_RECOMMENDED.printMessage();
+  }
+
+  // ✅ Only print images if they exist
+  if (!images.isEmpty()) {
+    MessageCli.REVIEW_ENTRY_IMAGES.printMessage(String.join(",", images));
+  }
 }
-      MessageCli.REVIEW_ENTRY_HEADER.printMessage(
-        
-          String.valueOf(ratingInt), "5", "Expert", fullReviewId, name);
-      System.out.println("\"" + comment + "\"");
-      MessageCli.REVIEW_ENTRY_RECOMMENDED.printMessage();
-        if (!images.isEmpty()) {
-          MessageCli.REVIEW_ENTRY_IMAGES.printMessage(String.join(",", images));
-        }
-      }
-    }
-  
+}
